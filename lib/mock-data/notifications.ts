@@ -1,0 +1,203 @@
+import type {
+  AnnouncementItem,
+  LeaveRequest,
+  NotificationItem,
+  TeamActivityItem,
+} from "@/types";
+
+export const MOCK_NOTIFICATIONS: NotificationItem[] = [
+  {
+    id: "notif-1",
+    title: "All-Hands Townhall Meeting",
+    message:
+      "Q4 operational review and 2027 roadmap briefing at 4:00 PM in Main Auditorium & Zoom.",
+    category: "meeting",
+    timestamp: "18 mins ago",
+    read: false,
+    senderRole: "owner_admin",
+    senderName: "Rohan Deshmukh",
+    audienceScope: "company",
+    targetRoles: ["employee", "manager", "owner_admin"],
+  },
+  {
+    id: "notif-2",
+    title: "Attendance Reminder",
+    message:
+      "Daily shift target is 9h 00m. Remember to log out before leaving the office.",
+    category: "attendance",
+    timestamp: "1 hour ago",
+    read: false,
+    senderRole: "system",
+    senderName: "RH Minds Attendance",
+    audienceScope: "individual",
+    targetRoles: ["employee", "manager"],
+  },
+  {
+    id: "notif-3",
+    title: "Leave Request Approved",
+    message:
+      "Your Casual Leave for Dec 01, 2026 was approved by Priya Nair.",
+    category: "leave",
+    timestamp: "Yesterday, 5:40 PM",
+    read: false,
+    senderRole: "manager",
+    senderName: "Priya Nair",
+    audienceScope: "individual",
+    targetRoles: ["employee"],
+  },
+  {
+    id: "notif-4",
+    title: "Holiday Announcement: Christmas Day",
+    message:
+      "Offices will remain closed on Friday, Dec 25, 2026 for Christmas Day.",
+    category: "holiday",
+    timestamp: "Dec 06, 2026",
+    read: true,
+    senderRole: "owner_admin",
+    senderName: "People & Operations",
+    audienceScope: "company",
+    targetRoles: ["employee", "manager", "owner_admin"],
+  },
+  {
+    id: "notif-5",
+    title: "Core Experience Team Update",
+    message:
+      "Design system review moved to Wednesday 11:00 AM. 2 attendance corrections pending review.",
+    category: "team",
+    timestamp: "Dec 05, 2026",
+    read: true,
+    senderRole: "manager",
+    senderName: "Priya Nair",
+    audienceScope: "team",
+    targetRoles: ["employee", "manager"],
+  },
+  {
+    id: "notif-6",
+    title: "3 Pending Leave Approvals",
+    message:
+      "Your team has 3 leave requests awaiting action before Friday payroll cutoff.",
+    category: "leave",
+    timestamp: "25 mins ago",
+    read: false,
+    senderRole: "system",
+    senderName: "RH Minds Workflow",
+    audienceScope: "team",
+    targetRoles: ["manager", "owner_admin"],
+  },
+];
+
+export const MOCK_LEAVE_REQUESTS: LeaveRequest[] = [
+  {
+    id: "lv-201",
+    employeeId: "tm-5",
+    employeeName: "Kabir Verma",
+    employeeInitials: "KV",
+    department: "Product & Design",
+    team: "Core Experience",
+    leaveType: "Sick Leave",
+    startDate: "Dec 08, 2026",
+    endDate: "Dec 08, 2026",
+    days: 1,
+    reason: "Seasonal flu recovery — doctor advised rest.",
+    status: "pending",
+    submittedAt: "Today, 8:15 AM",
+  },
+  {
+    id: "lv-202",
+    employeeId: "tm-2",
+    employeeName: "Sneha Kulkarni",
+    employeeInitials: "SK",
+    department: "Product & Design",
+    team: "Core Experience",
+    leaveType: "Annual Leave",
+    startDate: "Dec 21, 2026",
+    endDate: "Dec 24, 2026",
+    days: 4,
+    reason: "Year-end family travel.",
+    status: "pending",
+    submittedAt: "Yesterday, 3:20 PM",
+  },
+  {
+    id: "lv-203",
+    employeeId: "tm-3",
+    employeeName: "Vikramaditya Rao",
+    employeeInitials: "VR",
+    department: "Product & Design",
+    team: "Core Experience",
+    leaveType: "WFH Request",
+    startDate: "Dec 11, 2026",
+    endDate: "Dec 11, 2026",
+    days: 1,
+    reason: "Home broadband technician visit.",
+    status: "pending",
+    submittedAt: "Dec 06, 2026",
+  },
+];
+
+export const MOCK_TEAM_ACTIVITY: TeamActivityItem[] = [
+  {
+    id: "act-1",
+    actorName: "Vikramaditya Rao",
+    actorInitials: "VR",
+    action: "checked in late (09:41 AM) · Remote",
+    time: "Today, 9:41 AM",
+    type: "checkin",
+  },
+  {
+    id: "act-2",
+    actorName: "Aarav Mehta",
+    actorInitials: "AM",
+    action: "checked in at Bengaluru HQ (09:12 AM)",
+    time: "Today, 9:12 AM",
+    type: "checkin",
+  },
+  {
+    id: "act-3",
+    actorName: "Kabir Verma",
+    actorInitials: "KV",
+    action: "submitted a Sick Leave request for 1 day",
+    time: "Today, 8:15 AM",
+    type: "leave",
+  },
+  {
+    id: "act-4",
+    actorName: "Neha Sharma",
+    actorInitials: "NS",
+    action: "requested an attendance correction for Dec 04",
+    time: "Yesterday, 6:05 PM",
+    type: "correction",
+  },
+];
+
+export const MOCK_ANNOUNCEMENTS: AnnouncementItem[] = [
+  {
+    id: "ann-1",
+    title: "Q4 All-Hands & 2027 Workforce Policy Update",
+    summary:
+      "Updated hybrid attendance guidelines and 2027 holiday calendar will be shared during today's 4:00 PM townhall.",
+    publishedBy: "Rohan Deshmukh · Owner Admin",
+    publishedAt: "Today, 10:30 AM",
+    audience: "All Departments (148 Employees)",
+    priority: "important",
+  },
+  {
+    id: "ann-2",
+    title: "December Payroll & Attendance Cutoff",
+    summary:
+      "Managers must finalize all leave approvals and attendance corrections by Dec 22, 5:00 PM.",
+    publishedBy: "Meera Iyer · People & Operations",
+    publishedAt: "Dec 06, 2026",
+    audience: "Managers & Department Heads",
+    priority: "normal",
+  },
+  {
+    id: "ann-3",
+    title: "Bengaluru HQ Security Badge Upgrade",
+    summary:
+      "New smart-gate readers are active at North Wing entrance for faster morning check-ins.",
+    publishedBy: "Operations Team",
+    publishedAt: "Dec 03, 2026",
+    audience: "Bengaluru HQ",
+    priority: "normal",
+  },
+];
