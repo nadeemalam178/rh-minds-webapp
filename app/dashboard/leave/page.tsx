@@ -157,10 +157,10 @@ export default function EmployeeLeavePage() {
         {/* Header */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-[22px] sm:text-[26px] font-bold tracking-tight text-[#E9DED6]">
+            <h2 className="text-[22px] sm:text-[26px] font-bold tracking-tight text-[var(--foreground)]">
               My Leave &amp; Balances
             </h2>
-            <p className="text-[13px] text-[#A88B78]">
+            <p className="text-[13px] text-[var(--bronze)]">
               Leave balances and applications · Pending requests do not deduct balances until approved.
               approved
             </p>
@@ -169,7 +169,7 @@ export default function EmployeeLeavePage() {
           <button
             type="button"
             onClick={openApplyModal}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 self-start rounded-xl bg-[#641E26] px-4 py-2 text-[14px] font-semibold text-[#E9DED6] ring-1 ring-[#9B4546]/50 hover:bg-[#81343A]"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 self-start rounded-xl bg-[#641E26] px-4 py-2 text-[14px] font-semibold text-white ring-1 ring-[#9B4546]/50 hover:bg-[#81343A]"
           >
             <CalendarPlus className="h-4 w-4" />
             Apply for Leave
@@ -220,21 +220,21 @@ export default function EmployeeLeavePage() {
             return (
               <Card key={pol.code} variant="obsidian" className="p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded bg-[#641E26]/50 px-2 py-0.5 text-[11px] font-bold text-[#E9DED6]">
+                  <span className="rounded bg-[#641E26]/50 px-2 py-0.5 text-[11px] font-bold text-white">
                     {pol.code}
                   </span>
-                  <span className="text-[11px] text-[#A88B78]">
+                  <span className="text-[11px] text-[var(--bronze)]">
                     {pol.isPaid ? "Paid" : "Unpaid"}
                   </span>
                 </div>
-                <p className="mt-2.5 text-[13px] font-semibold text-[#E9DED6] truncate">
+                <p className="mt-2.5 text-[13px] font-semibold text-[var(--foreground)] truncate">
                   {pol.name}
                 </p>
                 <div className="mt-2 flex items-baseline justify-between">
-                  <span className="text-[22px] font-bold text-[#E9DED6] tabular-nums">
+                  <span className="text-[22px] font-bold text-[var(--foreground)] tabular-nums">
                     {available}d
                   </span>
-                  <span className="text-[11px] text-[#A88B78] tabular-nums">
+                  <span className="text-[11px] text-[var(--bronze)] tabular-nums">
                     {bal.used}/{bal.total} used
                   </span>
                 </div>
@@ -248,11 +248,11 @@ export default function EmployeeLeavePage() {
           <Card className="lg:col-span-2 overflow-hidden">
             <CardHeader
               title="Leave History & Pending Applications"
-              subtitle="Click any application to inspect its auditable decision trail"
+              subtitle="Click any application to view its approval history"
             />
-            <div className="divide-y divide-[#3D3232]/70">
+            <div className="divide-y divide-[var(--border)]/70">
               {myApps.length === 0 ? (
-                <p className="px-5 py-10 text-center text-[13px] text-[#A88B78]">
+                <p className="px-5 py-10 text-center text-[13px] text-[var(--bronze)]">
                   No leave applications submitted yet.
                 </p>
               ) : (
@@ -264,10 +264,10 @@ export default function EmployeeLeavePage() {
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5">
-                        <span className="font-mono text-[11px] text-[#A88B78]">
+                        <span className="font-mono text-[11px] text-[var(--bronze)]">
                           {app.id}
                         </span>
-                        <span className="text-[14px] font-semibold text-[#E9DED6]">
+                        <span className="text-[14px] font-semibold text-[var(--foreground)]">
                           {app.leaveName}
                         </span>
                       </div>
@@ -283,21 +283,21 @@ export default function EmployeeLeavePage() {
                           app.status === "rejected" &&
                             "bg-[#641E26]/70 text-[#F5C2C2]",
                           app.status === "cancelled" &&
-                            "bg-[#191515] text-[#A88B78]"
+                            "bg-[var(--surface-inset)] text-[var(--bronze)]"
                         )}
                       >
                         {app.status.replace("_", " ")}
                       </span>
                     </div>
 
-                    <div className="mt-1.5 flex flex-wrap items-center gap-3 text-[12px] text-[#A88B78]">
+                    <div className="mt-1.5 flex flex-wrap items-center gap-3 text-[12px] text-[var(--bronze)]">
                       <span>
                         {app.startDate === app.endDate
                           ? app.startDate
                           : `${app.startDate} → ${app.endDate}`}
                       </span>
                       <span>·</span>
-                      <strong className="text-[#E9DED6]">
+                      <strong className="text-[var(--foreground)]">
                         {app.days} {app.days === 1 ? "day" : "days"}
                         {app.dayMode === "half" ? " (Half Day)" : ""}
                       </strong>
@@ -305,12 +305,12 @@ export default function EmployeeLeavePage() {
                       <span>Submitted {app.submittedAt}</span>
                     </div>
 
-                    <p className="mt-1.5 text-[12px] text-[#E9DED6]/85">
+                    <p className="mt-1.5 text-[12px] text-[var(--foreground)]/85">
                       {app.reason}
                     </p>
 
                     {app.decisionNote && (
-                      <p className="mt-2 rounded-lg border border-[#81343A]/40 bg-[#641E26]/20 px-3 py-1.5 text-[12px] text-[#E9DED6]">
+                      <p className="mt-2 rounded-lg border border-[#81343A]/40 bg-[#641E26]/20 px-3 py-1.5 text-[12px] text-white">
                         Decision ({app.reviewedBy}): {app.decisionNote}
                       </p>
                     )}
@@ -325,20 +325,20 @@ export default function EmployeeLeavePage() {
               title="Upcoming Holidays"
               subtitle="Excluded from leave day counts"
             />
-            <div className="divide-y divide-[#3D3232]/70">
+            <div className="divide-y divide-[var(--border)]/70">
               {upcomingHolidays.map((hol) => (
                 <div key={hol.id} className="flex items-start gap-3 px-5 py-3.5">
-                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#641E26]/40 text-[#E9DED6]">
+                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#641E26]/40 text-white">
                     <Palmtree className="h-4 w-4" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[13px] font-semibold text-[#E9DED6]">
+                    <p className="text-[13px] font-semibold text-[var(--foreground)]">
                       {hol.name}
                     </p>
-                    <p className="text-[12px] text-[#A88B78]">
+                    <p className="text-[12px] text-[var(--bronze)]">
                       {hol.day}, {hol.dateLabel}
                     </p>
-                    <span className="mt-1 inline-block rounded bg-[#292323] px-2 py-0.5 text-[10px] font-medium text-[#A88B78]">
+                    <span className="mt-1 inline-block rounded bg-[var(--surface)] px-2 py-0.5 text-[10px] font-medium text-[var(--bronze)]">
                       {hol.type}
                     </span>
                   </div>
@@ -364,16 +364,16 @@ export default function EmployeeLeavePage() {
               initial={{ opacity: 0, scale: 0.96, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              className="relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#3D3232] bg-[#292323] p-6 shadow-2xl"
+              className="relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl"
             >
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-[17px] font-semibold text-[#E9DED6]">
+                <h3 className="text-[17px] font-semibold text-[var(--foreground)]">
                   Apply for Leave
                 </h3>
                 <button
                   type="button"
                   onClick={() => setApplyOpen(false)}
-                  className="rounded-lg p-1 text-[#A88B78] hover:bg-[#191515]"
+                  className="rounded-lg p-1 text-[var(--bronze)] hover:bg-[var(--surface-inset)]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -382,49 +382,49 @@ export default function EmployeeLeavePage() {
               {submittedId ? (
                 <div className="py-6 text-center space-y-3">
                   <CheckCircle2 className="mx-auto h-11 w-11 text-emerald-400" />
-                  <h4 className="text-[16px] font-bold text-[#E9DED6]">
+                  <h4 className="text-[16px] font-bold text-[var(--foreground)]">
                     Application Submitted
                   </h4>
                   <p className="font-mono text-[13px] text-[#9B4546]">
                     ID: {submittedId}
                   </p>
-                  <p className="text-[13px] text-[#A88B78]">
+                  <p className="text-[13px] text-[var(--bronze)]">
                     Sent to your reporting manager for approval. Your balance
                     will only be deducted once approved.
                   </p>
                   <button
                     type="button"
                     onClick={() => setApplyOpen(false)}
-                    className="mt-2 rounded-lg bg-[#641E26] px-5 py-2 text-[13px] font-semibold text-[#E9DED6] hover:bg-[#81343A]"
+                    className="mt-2 rounded-lg bg-[#641E26] px-5 py-2 text-[13px] font-semibold text-white hover:bg-[#81343A]"
                   >
                     Done
                   </button>
                 </div>
               ) : confirmStep ? (
                 <div className="space-y-4">
-                  <div className="rounded-xl border border-[#81343A]/60 bg-[#191515] p-4 space-y-2 text-[13px]">
+                  <div className="rounded-xl border border-[#81343A]/60 bg-[var(--surface-inset)] p-4 space-y-2 text-[13px]">
                     <p className="text-[12px] font-semibold uppercase tracking-wider text-[#9B4546]">
                       Confirm Leave Application
                     </p>
                     <div className="flex justify-between">
-                      <span className="text-[#A88B78]">Category</span>
-                      <span className="font-semibold text-[#E9DED6]">
+                      <span className="text-[var(--bronze)]">Category</span>
+                      <span className="font-semibold text-[var(--foreground)]">
                         {selectedPolicy?.name}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-[#A88B78]">Dates</span>
-                      <span className="font-semibold text-[#E9DED6]">
+                      <span className="text-[var(--bronze)]">Dates</span>
+                      <span className="font-semibold text-[var(--foreground)]">
                         {startDate} → {endDate}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-[#A88B78]">Calculated Duration</span>
-                      <span className="font-bold text-[#E9DED6]">
+                      <span className="text-[var(--bronze)]">Calculated Duration</span>
+                      <span className="font-bold text-[var(--foreground)]">
                         {durationPreview.days} day(s) ({dayMode})
                       </span>
                     </div>
-                    <p className="pt-1 text-[12px] text-[#A88B78]">
+                    <p className="pt-1 text-[12px] text-[var(--bronze)]">
                       Sundays and active company holidays are excluded per
                       policy. Balance is deducted only upon approval.
                     </p>
@@ -434,14 +434,14 @@ export default function EmployeeLeavePage() {
                     <button
                       type="button"
                       onClick={() => setConfirmStep(false)}
-                      className="rounded-lg border border-[#3D3232] bg-[#191515] px-4 py-2 text-[13px] text-[#E9DED6]"
+                      className="rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] px-4 py-2 text-[13px] text-[var(--foreground)]"
                     >
                       Back
                     </button>
                     <button
                       type="button"
                       onClick={handleFinalSubmit}
-                      className="rounded-lg bg-[#641E26] px-4 py-2 text-[13px] font-semibold text-[#E9DED6] hover:bg-[#81343A]"
+                      className="rounded-lg bg-[#641E26] px-4 py-2 text-[13px] font-semibold text-white hover:bg-[#81343A]"
                     >
                       Confirm &amp; Submit
                     </button>
@@ -456,7 +456,7 @@ export default function EmployeeLeavePage() {
                   )}
 
                   <div>
-                    <label className="block text-[12px] font-medium text-[#E9DED6] mb-1">
+                    <label className="block text-[12px] font-medium text-[var(--foreground)] mb-1">
                       Leave Type
                     </label>
                     <select
@@ -467,7 +467,7 @@ export default function EmployeeLeavePage() {
                         const pol = activePolicies.find((p) => p.code === next);
                         if (pol && !pol.allowHalfDay) setDayMode("full");
                       }}
-                      className="w-full rounded-lg border border-[#3D3232] bg-[#191515] px-3 py-2 text-[13px] text-[#E9DED6]"
+                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] px-3 py-2 text-[13px] text-[var(--foreground)]"
                     >
                       {activePolicies.map((p) => {
                         const b = balances.find((x) => x.code === p.code);
@@ -483,7 +483,7 @@ export default function EmployeeLeavePage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[12px] font-medium text-[#E9DED6] mb-1">
+                      <label className="block text-[12px] font-medium text-[var(--foreground)] mb-1">
                         Start Date
                       </label>
                       <input
@@ -494,11 +494,11 @@ export default function EmployeeLeavePage() {
                           setStartDate(e.target.value);
                           if (dayMode === "half") setEndDate(e.target.value);
                         }}
-                        className="w-full rounded-lg border border-[#3D3232] bg-[#191515] px-3 py-2 text-[13px] text-[#E9DED6]"
+                        className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] px-3 py-2 text-[13px] text-[var(--foreground)]"
                       />
                     </div>
                     <div>
-                      <label className="block text-[12px] font-medium text-[#E9DED6] mb-1">
+                      <label className="block text-[12px] font-medium text-[var(--foreground)] mb-1">
                         End Date
                       </label>
                       <input
@@ -507,13 +507,13 @@ export default function EmployeeLeavePage() {
                         value={endDate}
                         disabled={dayMode === "half"}
                         onChange={(e) => setEndDate(e.target.value)}
-                        className="w-full rounded-lg border border-[#3D3232] bg-[#191515] px-3 py-2 text-[13px] text-[#E9DED6] disabled:opacity-60"
+                        className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] px-3 py-2 text-[13px] text-[var(--foreground)] disabled:opacity-60"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-[12px] font-medium text-[#E9DED6] mb-1">
+                    <label className="block text-[12px] font-medium text-[var(--foreground)] mb-1">
                       Duration Type
                     </label>
                     <div className="grid grid-cols-2 gap-2">
@@ -523,8 +523,8 @@ export default function EmployeeLeavePage() {
                         className={cn(
                           "rounded-lg border py-2 text-[13px] font-medium",
                           dayMode === "full"
-                            ? "border-[#9B4546] bg-[#641E26]/40 text-[#E9DED6]"
-                            : "border-[#3D3232] bg-[#191515] text-[#A88B78]"
+                            ? "border-[#9B4546] bg-[#641E26]/40 text-white"
+                            : "border-[var(--border)] bg-[var(--surface-inset)] text-[var(--bronze)]"
                         )}
                       >
                         Full Day(s)
@@ -539,8 +539,8 @@ export default function EmployeeLeavePage() {
                         className={cn(
                           "rounded-lg border py-2 text-[13px] font-medium disabled:opacity-40",
                           dayMode === "half"
-                            ? "border-[#9B4546] bg-[#641E26]/40 text-[#E9DED6]"
-                            : "border-[#3D3232] bg-[#191515] text-[#A88B78]"
+                            ? "border-[#9B4546] bg-[#641E26]/40 text-white"
+                            : "border-[var(--border)] bg-[var(--surface-inset)] text-[var(--bronze)]"
                         )}
                       >
                         Half Day (0.5d)
@@ -549,15 +549,15 @@ export default function EmployeeLeavePage() {
                   </div>
 
                   {/* Live Duration Preview */}
-                  <div className="rounded-lg border border-[#3D3232] bg-[#191515] px-3.5 py-2.5 text-[12px] flex items-center justify-between">
-                    <span className="text-[#A88B78]">
+                  <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] px-3.5 py-2.5 text-[12px] flex items-center justify-between">
+                    <span className="text-[var(--bronze)]">
                       Calculated Leave Duration:
                     </span>
                     <span
                       className={cn(
                         "font-semibold",
                         durationPreview.valid
-                          ? "text-[#E9DED6]"
+                          ? "text-[var(--foreground)]"
                           : "text-[#F5C2C2]"
                       )}
                     >
@@ -568,7 +568,7 @@ export default function EmployeeLeavePage() {
                   </div>
 
                   <div>
-                    <label className="block text-[12px] font-medium text-[#E9DED6] mb-1">
+                    <label className="block text-[12px] font-medium text-[var(--foreground)] mb-1">
                       Reason
                     </label>
                     <textarea
@@ -577,16 +577,16 @@ export default function EmployeeLeavePage() {
                       value={reason}
                       onChange={(e) => setReason(e.target.value)}
                       placeholder="Explain your leave request..."
-                      className="w-full rounded-lg border border-[#3D3232] bg-[#191515] px-3 py-2 text-[13px] text-[#E9DED6]"
+                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] px-3 py-2 text-[13px] text-[var(--foreground)]"
                     />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[12px] font-medium text-[#E9DED6] mb-1">
+                      <label className="block text-[12px] font-medium text-[var(--foreground)] mb-1">
                         Supporting Document
                       </label>
-                      <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-[#3D3232] bg-[#191515] px-3 py-2 text-[12px] text-[#A88B78] hover:border-[#81343A]">
+                      <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] px-3 py-2 text-[12px] text-[var(--bronze)] hover:border-[#81343A]">
                         <Paperclip className="h-3.5 w-3.5 shrink-0" />
                         <span className="truncate">
                           {attachmentName || "Choose file..."}
@@ -623,7 +623,7 @@ export default function EmployeeLeavePage() {
                       </label>
                     </div>
                     <div>
-                      <label className="block text-[12px] font-medium text-[#E9DED6] mb-1">
+                      <label className="block text-[12px] font-medium text-[var(--foreground)] mb-1">
                         Contact During Absence
                       </label>
                       <input
@@ -631,7 +631,7 @@ export default function EmployeeLeavePage() {
                         value={contactDuringLeave}
                         onChange={(e) => setContactDuringLeave(e.target.value)}
                         placeholder="Optional phone / backup"
-                        className="w-full rounded-lg border border-[#3D3232] bg-[#191515] px-3 py-2 text-[13px] text-[#E9DED6]"
+                        className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] px-3 py-2 text-[13px] text-[var(--foreground)]"
                       />
                     </div>
                   </div>
@@ -640,13 +640,13 @@ export default function EmployeeLeavePage() {
                     <button
                       type="button"
                       onClick={() => setApplyOpen(false)}
-                      className="rounded-lg border border-[#3D3232] bg-[#191515] px-4 py-2 text-[13px] text-[#E9DED6]"
+                      className="rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] px-4 py-2 text-[13px] text-[var(--foreground)]"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
-                      className="rounded-lg bg-[#641E26] px-4 py-2 text-[13px] font-semibold text-[#E9DED6] hover:bg-[#81343A]"
+                      className="rounded-lg bg-[#641E26] px-4 py-2 text-[13px] font-semibold text-white hover:bg-[#81343A]"
                     >
                       Review Application
                     </button>
@@ -673,49 +673,49 @@ export default function EmployeeLeavePage() {
               initial={{ opacity: 0, scale: 0.96, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              className="relative z-10 w-full max-w-md rounded-2xl border border-[#3D3232] bg-[#292323] p-6 shadow-2xl"
+              className="relative z-10 w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl"
             >
               <div className="flex items-center justify-between mb-3">
                 <div>
-                  <p className="font-mono text-[11px] text-[#A88B78]">
+                  <p className="font-mono text-[11px] text-[var(--bronze)]">
                     {selectedApp.id}
                   </p>
-                  <h3 className="text-[16px] font-bold text-[#E9DED6]">
+                  <h3 className="text-[16px] font-bold text-[var(--foreground)]">
                     {selectedApp.leaveName}
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelectedApp(null)}
-                  className="rounded-lg p-1 text-[#A88B78] hover:bg-[#191515]"
+                  className="rounded-lg p-1 text-[var(--bronze)] hover:bg-[var(--surface-inset)]"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              <div className="space-y-2 rounded-xl border border-[#3D3232] bg-[#191515] p-3.5 text-[12px]">
+              <div className="space-y-2 rounded-xl border border-[var(--border)] bg-[var(--surface-inset)] p-3.5 text-[12px]">
                 <div className="flex justify-between">
-                  <span className="text-[#A88B78]">Dates</span>
-                  <span className="font-medium text-[#E9DED6]">
+                  <span className="text-[var(--bronze)]">Dates</span>
+                  <span className="font-medium text-[var(--foreground)]">
                     {selectedApp.startDate} → {selectedApp.endDate}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#A88B78]">Duration</span>
-                  <span className="font-semibold text-[#E9DED6]">
+                  <span className="text-[var(--bronze)]">Duration</span>
+                  <span className="font-semibold text-[var(--foreground)]">
                     {selectedApp.days} day(s) ({selectedApp.dayMode})
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#A88B78]">Status</span>
-                  <span className="font-semibold capitalize text-[#E9DED6]">
+                  <span className="text-[var(--bronze)]">Status</span>
+                  <span className="font-semibold capitalize text-[var(--foreground)]">
                     {selectedApp.status.replace("_", " ")}
                   </span>
                 </div>
                 {selectedApp.attachmentName && (
                   <div className="flex justify-between">
-                    <span className="text-[#A88B78]">Attachment</span>
-                    <span className="text-[#E9DED6]">
+                    <span className="text-[var(--bronze)]">Attachment</span>
+                    <span className="text-[var(--foreground)]">
                       {selectedApp.attachmentName}
                     </span>
                   </div>
@@ -723,21 +723,21 @@ export default function EmployeeLeavePage() {
               </div>
 
               <div className="mt-4">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#A88B78] mb-2">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--bronze)] mb-2">
                   Audit Trail
                 </p>
                 <div className="space-y-2">
                   {selectedApp.auditTrail.map((entry, idx) => (
                     <div
                       key={idx}
-                      className="rounded-lg border border-[#3D3232] bg-[#191515] px-3 py-2 text-[12px]"
+                      className="rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] px-3 py-2 text-[12px]"
                     >
-                      <p className="font-semibold text-[#E9DED6]">
+                      <p className="font-semibold text-[var(--foreground)]">
                         {entry.action} · {entry.by}
                       </p>
-                      <p className="text-[11px] text-[#A88B78]">{entry.at}</p>
+                      <p className="text-[11px] text-[var(--bronze)]">{entry.at}</p>
                       {entry.note && (
-                        <p className="mt-1 text-[#E9DED6]/90">{entry.note}</p>
+                        <p className="mt-1 text-[var(--foreground)]/90">{entry.note}</p>
                       )}
                     </div>
                   ))}
@@ -745,7 +745,7 @@ export default function EmployeeLeavePage() {
               </div>
 
               {selectedApp.status === "approved" && (
-                <div className="mt-4 pt-3 border-t border-[#3D3232] flex justify-end">
+                <div className="mt-4 pt-3 border-t border-[var(--border)] flex justify-end">
                   <button
                     type="button"
                     onClick={() => {
@@ -756,7 +756,7 @@ export default function EmployeeLeavePage() {
                       );
                       setSelectedApp(null);
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#81343A] bg-[#641E26]/40 px-3 py-1.5 text-[12px] font-medium text-[#E9DED6] hover:bg-[#641E26]"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#81343A] bg-[#641E26]/40 px-3 py-1.5 text-[12px] font-medium text-white hover:bg-[#641E26]"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     Cancel Approved Leave (Restore Balance)

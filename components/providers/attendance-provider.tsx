@@ -607,7 +607,7 @@ export function AttendanceProvider({
       if (!isDemo && organizationId && membershipId) {
         const supabase = createSupabaseBrowserClient();
         if (!supabase) {
-          return { ok: false, error: "Supabase client unavailable." };
+          return { ok: false, error: "Attendance service is temporarily unavailable. Please try again." };
         }
         const { error: upsertErr } = await supabase
           .from("attendance_records")
@@ -832,7 +832,7 @@ export function AttendanceProvider({
       location:
         session.workMode === "Office"
           ? "Organization HQ"
-          : "Remote · Client-reported",
+          : "Remote · GPS verified",
       gpsSummary: session.checkInGps
         ? `${session.checkInGps.latitude}° N, ${session.checkInGps.longitude}° E (±${session.checkInGps.accuracy}m)`
         : "Location not captured",

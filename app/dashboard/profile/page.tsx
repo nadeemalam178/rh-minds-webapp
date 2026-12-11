@@ -76,7 +76,7 @@ export default function ProfilePage() {
     <AppShell title="Profile" breadcrumb="Profile">
       {user && (
         <div className="max-w-3xl space-y-5">
-          {/* Finora-inspired Profile Identity & Banner Status Card */}
+          {/* Profile Identity & Status Card */}
           <div className="rh-hero-gradient rounded-3xl p-6 text-white shadow-[0_14px_34px_rgba(200,30,36,0.18)]">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-4">
@@ -105,7 +105,7 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          {/* Finora-style Grouped Info Rows */}
+          {/* Grouped Info Rows */}
           <Card className="divide-y divide-[var(--border-subtle)] overflow-hidden">
             {[
               { label: "Work Email", value: user.email, icon: Mail },

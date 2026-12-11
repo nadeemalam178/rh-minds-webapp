@@ -83,10 +83,10 @@ export default function LeaveApprovalsPage() {
       <div className="space-y-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-[22px] sm:text-[26px] font-bold tracking-tight text-[#E9DED6]">
+            <h2 className="text-[22px] sm:text-[26px] font-bold tracking-tight text-[var(--foreground)]">
               Team Leave Approvals
             </h2>
-            <p className="text-[13px] text-[#A88B78]">
+            <p className="text-[13px] text-[var(--bronze)]">
               {user?.role === "owner_admin"
                 ? "Organization-wide approval queue"
                 : `Scoped to direct reports of ${user?.name}`}
@@ -110,8 +110,8 @@ export default function LeaveApprovalsPage() {
                 className={cn(
                   "rounded-lg px-2.5 py-1.5 text-[12px] font-medium capitalize transition-colors",
                   statusFilter === f
-                    ? "bg-[#641E26] text-[#E9DED6]"
-                    : "bg-[#292323] border border-[#3D3232] text-[#A88B78] hover:text-[#E9DED6]"
+                    ? "bg-[#641E26] text-white"
+                    : "bg-[var(--surface)] border border-[var(--border)] text-[var(--bronze)] hover:text-[var(--foreground)]"
                 )}
               >
                 {f.replace("_", " ")}
@@ -131,9 +131,9 @@ export default function LeaveApprovalsPage() {
             title="Leave Applications"
             subtitle={`${scopedApps.length} application(s) shown · Approving deducts balance immediately`}
           />
-          <div className="divide-y divide-[#3D3232]/70">
+          <div className="divide-y divide-[var(--border)]/70">
             {scopedApps.length === 0 ? (
-              <p className="px-5 py-10 text-center text-[13px] text-[#A88B78]">
+              <p className="px-5 py-10 text-center text-[13px] text-[var(--bronze)]">
                 No leave applications match this filter.
               </p>
             ) : (
@@ -153,16 +153,16 @@ export default function LeaveApprovalsPage() {
                         <Avatar initials={app.employeeInitials} size="md" />
                         <div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <p className="text-[14px] font-semibold text-[#E9DED6]">
+                            <p className="text-[14px] font-semibold text-[var(--foreground)]">
                               {app.employeeName}
                             </p>
-                            <span className="font-mono text-[11px] text-[#A88B78]">
+                            <span className="font-mono text-[11px] text-[var(--bronze)]">
                               {app.id}
                             </span>
                           </div>
-                          <p className="text-[12px] text-[#A88B78]">
+                          <p className="text-[12px] text-[var(--bronze)]">
                             {app.leaveName} ·{" "}
-                            <strong className="text-[#E9DED6]">
+                            <strong className="text-[var(--foreground)]">
                               {app.days} day(s)
                             </strong>{" "}
                             ({app.startDate} → {app.endDate})
@@ -171,9 +171,9 @@ export default function LeaveApprovalsPage() {
                       </div>
 
                       <div className="flex items-center gap-2.5">
-                        <span className="rounded-lg border border-[#3D3232] bg-[#191515] px-2.5 py-1 text-[11px] text-[#A88B78]">
+                        <span className="rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] px-2.5 py-1 text-[11px] text-[var(--bronze)]">
                           Balance:{" "}
-                          <strong className="text-[#E9DED6]">
+                          <strong className="text-[var(--foreground)]">
                             {available}d
                           </strong>{" "}
                           {app.leaveCode}
@@ -190,7 +190,7 @@ export default function LeaveApprovalsPage() {
                             app.status === "rejected" &&
                               "bg-[#641E26]/70 text-[#F5C2C2]",
                             app.status === "cancelled" &&
-                              "bg-[#191515] text-[#A88B78]"
+                              "bg-[var(--surface-inset)] text-[var(--bronze)]"
                           )}
                         >
                           {app.status.replace("_", " ")}
@@ -198,9 +198,9 @@ export default function LeaveApprovalsPage() {
                       </div>
                     </div>
 
-                    <div className="rounded-xl border border-[#3D3232] bg-[#191515] p-3.5 text-[12px] space-y-1">
-                      <p className="text-[#E9DED6]">{app.reason}</p>
-                      <p className="text-[#A88B78]">
+                    <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-inset)] p-3.5 text-[12px] space-y-1">
+                      <p className="text-[var(--foreground)]">{app.reason}</p>
+                      <p className="text-[var(--bronze)]">
                         Submitted: {app.submittedAt}
                         {app.attachmentName
                           ? ` · Attachment: ${app.attachmentName}`
@@ -213,10 +213,10 @@ export default function LeaveApprovalsPage() {
 
                     {/* Audit History */}
                     {app.auditTrail.length > 1 && (
-                      <div className="space-y-1 text-[11px] text-[#A88B78]">
+                      <div className="space-y-1 text-[11px] text-[var(--bronze)]">
                         {app.auditTrail.slice(1).map((ev, i) => (
                           <p key={i}>
-                            • <strong className="text-[#E9DED6]">{ev.action}</strong>{" "}
+                            • <strong className="text-[var(--foreground)]">{ev.action}</strong>{" "}
                             by {ev.by} ({ev.at})
                             {ev.note ? ` — "${ev.note}"` : ""}
                           </p>
@@ -237,7 +237,7 @@ export default function LeaveApprovalsPage() {
                             }))
                           }
                           placeholder="Add decision note or info request..."
-                          className="flex-1 rounded-lg border border-[#3D3232] bg-[#111111] px-3 py-2 text-[12px] text-[#E9DED6] focus:border-[#9B4546] focus:outline-none"
+                          className="flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12px] text-[var(--foreground)] focus:border-[#9B4546] focus:outline-none"
                         />
                         <div className="flex flex-wrap gap-2">
                           <button
@@ -253,7 +253,7 @@ export default function LeaveApprovalsPage() {
                             onClick={() =>
                               handleDecision(app.id, "info_requested")
                             }
-                            className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-[#3D3232] bg-[#191515] px-3 py-1.5 text-[12px] font-medium text-[#E9DED6] hover:border-[#81343A]"
+                            className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] hover:border-[#81343A]"
                           >
                             <MessageSquarePlus className="h-3.5 w-3.5" />
                             Request Info
@@ -261,7 +261,7 @@ export default function LeaveApprovalsPage() {
                           <button
                             type="button"
                             onClick={() => handleDecision(app.id, "rejected")}
-                            className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-[#81343A] bg-[#641E26]/50 px-3.5 py-1.5 text-[12px] font-medium text-[#E9DED6] hover:bg-[#641E26]"
+                            className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-[#81343A] bg-[#641E26]/50 px-3.5 py-1.5 text-[12px] font-medium text-white hover:bg-[#641E26]"
                           >
                             <X className="h-3.5 w-3.5" />
                             Reject

@@ -32,8 +32,8 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#111111] text-[#E9DED6] flex items-center justify-center px-5 py-10">
-      <div className="w-full max-w-md rounded-2xl border border-[#3D3232] bg-[#292323] p-6 space-y-4">
+    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] flex items-center justify-center px-5 py-10">
+      <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#641E26]">
@@ -54,7 +54,7 @@ export default function ResetPasswordPage() {
           <div className="py-4 text-center space-y-2">
             <CheckCircle2 className="mx-auto h-9 w-9 text-emerald-400" />
             <p className="text-[14px] font-semibold">Recovery Email Sent</p>
-            <p className="text-[12px] text-[#A88B78]">
+            <p className="text-[12px] text-[var(--bronze)]">
               Check your inbox for the password reset link.
             </p>
           </div>
@@ -66,24 +66,24 @@ export default function ResetPasswordPage() {
               </p>
             )}
             <div>
-              <label className="block text-[12px] text-[#A88B78] mb-1">
+              <label className="block text-[12px] text-[var(--bronze)] mb-1">
                 Work Email
               </label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A88B78]" />
+                <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--bronze)]" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@company.com"
-                  className="w-full rounded-lg border border-[#3D3232] bg-[#191515] py-2.5 pl-9 pr-3 text-[13px] text-[#E9DED6]"
+                  placeholder="name@rhminds.org"
+                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] py-2.5 pl-9 pr-3 text-[13px] text-[var(--foreground)]"
                 />
               </div>
             </div>
             <button
               type="submit"
-              className="min-h-[44px] w-full rounded-lg bg-[#641E26] py-2.5 text-[13px] font-semibold text-[#E9DED6] hover:bg-[#81343A]"
+              className="min-h-[44px] w-full rounded-lg bg-[#641E26] py-2.5 text-[13px] font-semibold text-white hover:bg-[#81343A]"
             >
               Send Recovery Link
             </button>

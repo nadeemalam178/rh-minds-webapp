@@ -110,7 +110,7 @@ export default function LandingAndLoginPage() {
             <div className="rounded-3xl overflow-hidden border border-[var(--border)] bg-[#0A0A0C] shadow-[0_16px_40px_rgba(10,10,12,0.16)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/rh-minds-banner.png"
+                src="/images/rh-minds-banner.webp"
                 alt="RH MINDS — Strategy, Communication, Impact"
                 className="w-full h-auto block object-cover"
               />

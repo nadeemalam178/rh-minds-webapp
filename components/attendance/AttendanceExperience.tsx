@@ -53,11 +53,11 @@ function GpsStatusPill({ state }: { state: GpsCaptureState }) {
   const map: Record<GpsCaptureState, { label: string; classes: string }> = {
     permission_required: {
       label: "Permission required",
-      classes: "bg-[#1C1818] text-[#A88B78] border border-[#3D3232]",
+      classes: "bg-[#1C1818] text-[var(--bronze)] border border-[var(--border)]",
     },
     capturing: {
       label: "Capturing location...",
-      classes: "bg-[#641E26]/40 text-[#E9DED6] border border-[#9B4546]/50",
+      classes: "bg-[#641E26]/40 text-white border border-[#9B4546]/50",
     },
     captured: {
       label: "Location captured",
@@ -69,7 +69,7 @@ function GpsStatusPill({ state }: { state: GpsCaptureState }) {
     },
     unavailable: {
       label: "Location unavailable",
-      classes: "bg-[#1C1818] text-[#A88B78] border border-[#3D3232]",
+      classes: "bg-[#1C1818] text-[var(--bronze)] border border-[var(--border)]",
     },
   };
 
@@ -240,13 +240,13 @@ export function AttendanceExperience() {
       {/* Top Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-[12px] sm:text-[13px] font-medium text-[#A88B78]">
+          <p className="text-[12px] sm:text-[13px] font-medium text-[var(--bronze)]">
             {formatCurrentDate()}
           </p>
-          <h2 className="mt-0.5 text-[22px] sm:text-[26px] font-bold tracking-tight text-[#E9DED6]">
+          <h2 className="mt-0.5 text-[22px] sm:text-[26px] font-bold tracking-tight text-[var(--foreground)]">
             Smart Attendance
           </h2>
-          <p className="mt-0.5 text-[13px] text-[#A88B78]">
+          <p className="mt-0.5 text-[13px] text-[var(--bronze)]">
             Flexible shift · 9h (540m) target · Late strictly after 09:30 ·
             Sunday weekly off
           </p>
@@ -257,7 +257,7 @@ export function AttendanceExperience() {
             <button
               type="button"
               onClick={() => setCorrectionOpen(true)}
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[#3D3232] bg-[#292323] px-3.5 py-2 text-[13px] font-medium text-[#E9DED6] hover:border-[#81343A]"
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-[13px] font-medium text-[var(--foreground)] hover:border-[#81343A]"
             >
               <FileEdit className="h-4 w-4 text-[#9B4546]" />
               Request Correction
@@ -283,7 +283,7 @@ export function AttendanceExperience() {
 
             <div className="flex-1 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[13px] font-semibold text-[#E9DED6]">
+                <span className="text-[13px] font-semibold text-[var(--foreground)]">
                   Today&apos;s Session
                 </span>
                 {session ? (
@@ -297,14 +297,14 @@ export function AttendanceExperience() {
                     }
                   />
                 ) : (
-                  <span className="inline-flex items-center rounded-full bg-[#1C1818] border border-[#3D3232] px-2.5 py-0.5 text-[12px] font-medium text-[#A88B78]">
+                  <span className="inline-flex items-center rounded-full bg-[#1C1818] border border-[var(--border)] px-2.5 py-0.5 text-[12px] font-medium text-[var(--bronze)]">
                     Not Checked In
                   </span>
                 )}
               </div>
 
               <div>
-                <p className="text-[12px] font-medium text-[#A88B78] mb-2">
+                <p className="text-[12px] font-medium text-[var(--bronze)] mb-2">
                   Work Mode {isActive && "(Locked for active shift)"}
                 </p>
                 <div className="grid grid-cols-2 gap-2.5">
@@ -321,8 +321,8 @@ export function AttendanceExperience() {
                         className={cn(
                           "flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-3 py-2 text-[13px] font-medium transition-all",
                           activeMode
-                            ? "border-[#9B4546] bg-[#641E26]/45 text-[#E9DED6]"
-                            : "border-[#3D3232] bg-[#191515] text-[#A88B78] hover:text-[#E9DED6]",
+                            ? "border-[#9B4546] bg-[#641E26]/45 text-white"
+                            : "border-[var(--border)] bg-[var(--surface-inset)] text-[var(--bronze)] hover:text-[var(--foreground)]",
                           session && "opacity-75 cursor-not-allowed"
                         )}
                       >
@@ -334,16 +334,16 @@ export function AttendanceExperience() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-2 rounded-xl border border-[#3D3232] bg-[#191515]/80 p-3 text-center">
+              <div className="grid grid-cols-3 gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-inset)]/80 p-3 text-center">
                 <div>
-                  <p className="text-[11px] text-[#A88B78]">Check-In</p>
-                  <p className="mt-0.5 text-[13px] font-semibold text-[#E9DED6] tabular-nums">
+                  <p className="text-[11px] text-[var(--bronze)]">Check-In</p>
+                  <p className="mt-0.5 text-[13px] font-semibold text-[var(--foreground)] tabular-nums">
                     {session?.checkInDisplay ?? "—"}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[11px] text-[#A88B78]">Remaining</p>
-                  <p className="mt-0.5 text-[13px] font-semibold text-[#E9DED6] tabular-nums">
+                  <p className="text-[11px] text-[var(--bronze)]">Remaining</p>
+                  <p className="mt-0.5 text-[13px] font-semibold text-[var(--foreground)] tabular-nums">
                     {session
                       ? isCheckoutEligible
                         ? "0h 00m"
@@ -352,8 +352,8 @@ export function AttendanceExperience() {
                   </p>
                 </div>
                 <div>
-                  <p className="text-[11px] text-[#A88B78]">Check-Out</p>
-                  <p className="mt-0.5 text-[13px] font-semibold text-[#E9DED6] tabular-nums">
+                  <p className="text-[11px] text-[var(--bronze)]">Check-Out</p>
+                  <p className="mt-0.5 text-[13px] font-semibold text-[var(--foreground)] tabular-nums">
                     {session?.checkOutDisplay ?? "—"}
                   </p>
                 </div>
@@ -364,7 +364,7 @@ export function AttendanceExperience() {
                   <button
                     type="button"
                     onClick={() => setConfirmModal("checkin")}
-                    className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#641E26] px-4 py-2.5 text-[14px] font-semibold text-[#E9DED6] ring-1 ring-[#9B4546]/60 transition-colors hover:bg-[#81343A]"
+                    className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#641E26] px-4 py-2.5 text-[14px] font-semibold text-white ring-1 ring-[#9B4546]/60 transition-colors hover:bg-[#81343A]"
                   >
                     <LogIn className="h-4 w-4" />
                     Check In ({selectedMode})
@@ -381,7 +381,7 @@ export function AttendanceExperience() {
                         "inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[14px] font-semibold transition-colors",
                         isCheckoutEligible
                           ? "bg-emerald-700 text-white hover:bg-emerald-600"
-                          : "bg-[#191515] border border-[#3D3232] text-[#A88B78]/60 cursor-not-allowed"
+                          : "bg-[var(--surface-inset)] border border-[var(--border)] text-[var(--bronze)]/60 cursor-not-allowed"
                       )}
                     >
                       <LogOut className="h-4 w-4" />
@@ -433,36 +433,36 @@ export function AttendanceExperience() {
         <Card variant="obsidian" className="p-5 flex flex-col justify-between space-y-4">
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[13px] font-semibold text-[#E9DED6]">
+              <span className="text-[13px] font-semibold text-[var(--foreground)]">
                 Location Capture
               </span>
               <GpsStatusPill state={gpsState} />
             </div>
 
-            <div className="rounded-xl border border-[#3D3232] bg-[#141111] p-3.5 space-y-2 text-[12px]">
+            <div className="rounded-xl border border-[var(--border)] bg-[#141111] p-3.5 space-y-2 text-[12px]">
               {session?.checkInGps ? (
                 <>
                   <div className="flex items-center justify-between">
-                    <span className="text-[#A88B78]">Check-In Coords</span>
-                    <span className="font-mono font-medium text-[#E9DED6]">
+                    <span className="text-[var(--bronze)]">Check-In Coords</span>
+                    <span className="font-mono font-medium text-[var(--foreground)]">
                       {session.checkInGps.latitude}, {session.checkInGps.longitude}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-[#A88B78]">Accuracy</span>
-                    <span className="font-medium text-[#E9DED6]">
+                    <span className="text-[var(--bronze)]">Accuracy</span>
+                    <span className="font-medium text-[var(--foreground)]">
                       ±{session.checkInGps.accuracy}m ({session.checkInGps.source})
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-[#A88B78]">Captured At</span>
-                    <span className="font-medium text-[#E9DED6]">
+                    <span className="text-[var(--bronze)]">Captured At</span>
+                    <span className="font-medium text-[var(--foreground)]">
                       {session.checkInGps.capturedAt}
                     </span>
                   </div>
                 </>
               ) : (
-                <div className="flex items-start gap-2.5 text-[#A88B78]">
+                <div className="flex items-start gap-2.5 text-[var(--bronze)]">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#9B4546]" />
                   <p>
                     Location is captured once at check-in and once at check-out
@@ -473,7 +473,7 @@ export function AttendanceExperience() {
             </div>
           </div>
 
-          <div className="border-t border-[#3D3232] pt-3 text-[11px] leading-relaxed text-[#A88B78]">
+          <div className="border-t border-[var(--border)] pt-3 text-[11px] leading-relaxed text-[var(--bronze)]">
             Location is captured once at check-in and check-out when permission
             is granted.
           </div>
@@ -572,15 +572,15 @@ export function AttendanceExperience() {
           title="Monthly Attendance History"
           subtitle="Click any day to inspect full check-in, duration & GPS details"
           action={
-            <div className="inline-flex rounded-lg border border-[#3D3232] bg-[#191515] p-0.5">
+            <div className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] p-0.5">
               <button
                 type="button"
                 onClick={() => setHistoryView("list")}
                 className={cn(
                   "inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[12px] font-medium transition-colors",
                   historyView === "list"
-                    ? "bg-[#641E26] text-[#E9DED6]"
-                    : "text-[#A88B78] hover:text-[#E9DED6]"
+                    ? "bg-[#641E26] text-white"
+                    : "text-[var(--bronze)] hover:text-[var(--foreground)]"
                 )}
               >
                 <List className="h-3.5 w-3.5" />
@@ -592,8 +592,8 @@ export function AttendanceExperience() {
                 className={cn(
                   "inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[12px] font-medium transition-colors",
                   historyView === "calendar"
-                    ? "bg-[#641E26] text-[#E9DED6]"
-                    : "text-[#A88B78] hover:text-[#E9DED6]"
+                    ? "bg-[#641E26] text-white"
+                    : "text-[var(--bronze)] hover:text-[var(--foreground)]"
                 )}
               >
                 <CalendarIcon className="h-3.5 w-3.5" />
@@ -603,18 +603,18 @@ export function AttendanceExperience() {
           }
         />
 
-        <div className="flex flex-col gap-3 border-b border-[#3D3232] px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-b border-[var(--border)] px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
             <button
               type="button"
               disabled={monthIdx >= MONTHS.length - 1}
               onClick={() => setMonthIdx((i) => Math.min(MONTHS.length - 1, i + 1))}
               aria-label="Previous month"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#3D3232] bg-[#191515] text-[#E9DED6] hover:border-[#81343A] disabled:opacity-40"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] text-[var(--foreground)] hover:border-[#81343A] disabled:opacity-40"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
-            <span className="min-w-32 text-center text-[13px] font-semibold text-[#E9DED6]">
+            <span className="min-w-32 text-center text-[13px] font-semibold text-[var(--foreground)]">
               {activeMonth.label}
             </span>
             <button
@@ -622,7 +622,7 @@ export function AttendanceExperience() {
               disabled={monthIdx <= 0}
               onClick={() => setMonthIdx((i) => Math.max(0, i - 1))}
               aria-label="Next month"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#3D3232] bg-[#191515] text-[#E9DED6] hover:border-[#81343A] disabled:opacity-40"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] text-[var(--foreground)] hover:border-[#81343A] disabled:opacity-40"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -637,8 +637,8 @@ export function AttendanceExperience() {
                 className={cn(
                   "rounded-lg px-2.5 py-1 text-[12px] font-medium transition-colors",
                   statusFilter === f.key
-                    ? "bg-[#641E26] text-[#E9DED6]"
-                    : "bg-[#191515] text-[#A88B78] hover:text-[#E9DED6]"
+                    ? "bg-[#641E26] text-white"
+                    : "bg-[var(--surface-inset)] text-[var(--bronze)] hover:text-[var(--foreground)]"
                 )}
               >
                 {f.label}
@@ -649,7 +649,7 @@ export function AttendanceExperience() {
 
         {historyView === "calendar" ? (
           <div className="p-4 sm:p-5">
-            <div className="grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold uppercase text-[#A88B78] mb-2">
+            <div className="grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold uppercase text-[var(--bronze)] mb-2">
               {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
                 <div key={d}>{d}</div>
               ))}
@@ -674,12 +674,12 @@ export function AttendanceExperience() {
                     className={cn(
                       "flex h-14 sm:h-16 flex-col items-start justify-between rounded-lg border p-1.5 sm:p-2 text-left transition-all",
                       rec
-                        ? "border-[#3D3232] bg-[#191515] hover:border-[#9B4546] cursor-pointer"
-                        : "border-[#2B2323] bg-[#151212] text-[#A88B78]/40 cursor-default",
+                        ? "border-[var(--border)] bg-[var(--surface-inset)] hover:border-[#9B4546] cursor-pointer"
+                        : "border-[#2B2323] bg-[#151212] text-[var(--bronze)]/40 cursor-default",
                       !matchesFilter && "opacity-30"
                     )}
                   >
-                    <span className="text-[11px] font-semibold text-[#E9DED6]">
+                    <span className="text-[11px] font-semibold text-[var(--foreground)]">
                       {cell.dayNum}
                     </span>
                     {rec && (
@@ -694,9 +694,9 @@ export function AttendanceExperience() {
                           rec.status === "absent" &&
                             "bg-[#641E26]/70 text-[#F5C2C2]",
                           rec.status === "weekly_off" &&
-                            "bg-[#292323] text-[#A88B78]",
+                            "bg-[var(--surface)] text-[var(--bronze)]",
                           rec.status === "holiday" &&
-                            "bg-[#4A1C21]/70 text-[#E9DED6]"
+                            "bg-[#4A1C21]/70 text-[var(--foreground)]"
                         )}
                       >
                         {rec.status.replace("_", " ")}
@@ -711,7 +711,7 @@ export function AttendanceExperience() {
           <div className="overflow-x-auto">
             <table className="w-full text-left">
               <thead>
-                <tr className="border-b border-[#3D3232] bg-[#1C1818] text-[11px] font-semibold uppercase tracking-wider text-[#A88B78]">
+                <tr className="border-b border-[var(--border)] bg-[#1C1818] text-[11px] font-semibold uppercase tracking-wider text-[var(--bronze)]">
                   <th className="px-4 py-2.5">Date</th>
                   <th className="px-4 py-2.5">Mode</th>
                   <th className="px-4 py-2.5">Check-In</th>
@@ -720,12 +720,12 @@ export function AttendanceExperience() {
                   <th className="px-4 py-2.5 text-right">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#3D3232]/70 text-[13px]">
+              <tbody className="divide-y divide-[var(--border)]/70 text-[13px]">
                 {filteredHistory.length === 0 ? (
                   <tr>
                     <td
                       colSpan={6}
-                      className="px-4 py-8 text-center text-[#A88B78]"
+                      className="px-4 py-8 text-center text-[var(--bronze)]"
                     >
                       No records match this filter in {activeMonth.label}.
                     </td>
@@ -738,23 +738,23 @@ export function AttendanceExperience() {
                       className="cursor-pointer hover:bg-[#1C1818]/70 transition-colors"
                     >
                       <td className="px-4 py-3 whitespace-nowrap">
-                        <p className="font-semibold text-[#E9DED6]">
+                        <p className="font-semibold text-[var(--foreground)]">
                           {row.date}
                         </p>
-                        <p className="text-[11px] text-[#A88B78]">
+                        <p className="text-[11px] text-[var(--bronze)]">
                           {row.day} · {row.location}
                         </p>
                       </td>
-                      <td className="px-4 py-3 whitespace-nowrap text-[#A88B78]">
+                      <td className="px-4 py-3 whitespace-nowrap text-[var(--bronze)]">
                         {row.workMode}
                       </td>
-                      <td className="px-4 py-3 whitespace-nowrap text-[#E9DED6] tabular-nums">
+                      <td className="px-4 py-3 whitespace-nowrap text-[var(--foreground)] tabular-nums">
                         {row.checkIn}
                       </td>
-                      <td className="px-4 py-3 whitespace-nowrap text-[#E9DED6] tabular-nums">
+                      <td className="px-4 py-3 whitespace-nowrap text-[var(--foreground)] tabular-nums">
                         {row.checkOut}
                       </td>
-                      <td className="px-4 py-3 whitespace-nowrap font-medium text-[#E9DED6] tabular-nums">
+                      <td className="px-4 py-3 whitespace-nowrap font-medium text-[var(--foreground)] tabular-nums">
                         {row.totalHours}
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap text-right">
@@ -770,7 +770,7 @@ export function AttendanceExperience() {
       </Card>
       )}
 
-      {/* Auditable Attendance Correction Requests */}
+      {/* Attendance Correction Requests */}
       <Card variant="obsidian" className="overflow-hidden">
         <CardHeader
           title="Attendance Correction Requests"
@@ -780,25 +780,25 @@ export function AttendanceExperience() {
               <button
                 type="button"
                 onClick={() => setCorrectionOpen(true)}
-                className="text-[13px] font-medium text-[#9B4546] hover:text-[#E9DED6]"
+                className="text-[13px] font-medium text-[#9B4546] hover:text-[var(--foreground)]"
               >
                 + New request
               </button>
             ) : undefined
           }
         />
-        <div className="divide-y divide-[#3D3232]/70">
+        <div className="divide-y divide-[var(--border)]/70">
           {corrections.map((cor) => (
             <div key={cor.id} className="p-4 sm:p-5 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="text-[13px] font-semibold text-[#E9DED6]">
+                  <span className="text-[13px] font-semibold text-[var(--foreground)]">
                     {cor.employeeName}
                   </span>
-                  <span className="rounded bg-[#292323] border border-[#3D3232] px-2 py-0.5 text-[11px] font-medium text-[#A88B78]">
+                  <span className="rounded bg-[var(--surface)] border border-[var(--border)] px-2 py-0.5 text-[11px] font-medium text-[var(--bronze)]">
                     {cor.correctionType}
                   </span>
-                  <span className="text-[12px] text-[#A88B78]">
+                  <span className="text-[12px] text-[var(--bronze)]">
                     {cor.dateLabel}
                   </span>
                 </div>
@@ -816,28 +816,28 @@ export function AttendanceExperience() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 rounded-lg bg-[#141111] border border-[#3D3232] p-3 text-[12px]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 rounded-lg bg-[#141111] border border-[var(--border)] p-3 text-[12px]">
                 <div>
-                  <span className="font-medium text-[#A88B78]">Original: </span>
-                  <span className="text-[#E9DED6]">{cor.originalSummary}</span>
+                  <span className="font-medium text-[var(--bronze)]">Original: </span>
+                  <span className="text-[var(--foreground)]">{cor.originalSummary}</span>
                 </div>
                 <div>
-                  <span className="font-medium text-[#A88B78]">
+                  <span className="font-medium text-[var(--bronze)]">
                     Requested:{" "}
                   </span>
-                  <span className="font-semibold text-[#E9DED6]">
+                  <span className="font-semibold text-[var(--foreground)]">
                     {cor.requestedChange}
                   </span>
                 </div>
               </div>
 
-              <p className="text-[12px] text-[#A88B78]">
-                <span className="font-medium text-[#E9DED6]">Reason: </span>
+              <p className="text-[12px] text-[var(--bronze)]">
+                <span className="font-medium text-[var(--foreground)]">Reason: </span>
                 {cor.reason}
               </p>
 
               {cor.decisionNote && (
-                <p className="text-[12px] text-[#E9DED6] bg-[#641E26]/25 rounded-lg px-3 py-2 border border-[#81343A]/50">
+                <p className="text-[12px] text-white bg-[#641E26]/25 rounded-lg px-3 py-2 border border-[#81343A]/50">
                   <span className="font-semibold">
                     Manager Decision ({cor.reviewedBy}):{" "}
                   </span>
@@ -857,7 +857,7 @@ export function AttendanceExperience() {
                       }))
                     }
                     placeholder="Add decision note (optional)..."
-                    className="flex-1 rounded-lg border border-[#3D3232] bg-[#111111] px-3 py-1.5 text-[12px] text-[#E9DED6] focus:border-[#9B4546] focus:outline-none"
+                    className="flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[12px] text-[var(--foreground)] focus:border-[#9B4546] focus:outline-none"
                   />
                   <div className="flex gap-2">
                     <button
@@ -885,7 +885,7 @@ export function AttendanceExperience() {
                           decisionNotes[cor.id] ?? ""
                         )
                       }
-                      className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[#81343A] bg-[#641E26]/40 px-3 py-1.5 text-[12px] font-medium text-[#E9DED6] hover:bg-[#641E26]"
+                      className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[#81343A] bg-[#641E26]/40 px-3 py-1.5 text-[12px] font-medium text-white hover:bg-[#641E26]"
                     >
                       <X className="h-3.5 w-3.5" />
                       Reject
@@ -913,7 +913,7 @@ export function AttendanceExperience() {
               initial={{ opacity: 0, scale: 0.96, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              className="relative z-10 w-full max-w-md rounded-2xl border border-[#3D3232] bg-[#292323] p-6 shadow-2xl"
+              className="relative z-10 w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl"
             >
               <div className="flex items-start gap-3">
                 <div
@@ -921,7 +921,7 @@ export function AttendanceExperience() {
                     "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl",
                     confirmModal === "early_checkout"
                       ? "bg-orange-950 text-orange-300"
-                      : "bg-[#641E26] text-[#E9DED6]"
+                      : "bg-[#641E26] text-white"
                   )}
                 >
                   {confirmModal === "early_checkout" ? (
@@ -931,14 +931,14 @@ export function AttendanceExperience() {
                   )}
                 </div>
                 <div>
-                  <h3 className="text-[16px] font-semibold text-[#E9DED6]">
+                  <h3 className="text-[16px] font-semibold text-[var(--foreground)]">
                     {confirmModal === "checkin" &&
                       `Confirm ${selectedMode} Check-In`}
                     {confirmModal === "checkout" && "Confirm Shift Check-Out"}
                     {confirmModal === "early_checkout" &&
                       "Confirm Early / Incomplete Check-Out"}
                   </h3>
-                  <p className="mt-1 text-[13px] text-[#A88B78] leading-relaxed">
+                  <p className="mt-1 text-[13px] text-[var(--bronze)] leading-relaxed">
                     {confirmModal === "checkin" &&
                       "Your browser timestamp and GPS location are required to check in. Check-ins strictly after 09:30 are marked Late."}
                     {confirmModal === "checkout" &&
@@ -965,7 +965,7 @@ export function AttendanceExperience() {
                     setCheckInError(null);
                     setConfirmModal(null);
                   }}
-                  className="min-h-[40px] rounded-lg border border-[#3D3232] bg-[#191515] px-4 py-2 text-[13px] font-medium text-[#E9DED6] hover:bg-[#211C1C] disabled:opacity-50"
+                  className="min-h-[40px] rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] px-4 py-2 text-[13px] font-medium text-[var(--foreground)] hover:bg-[#211C1C] disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -1007,49 +1007,49 @@ export function AttendanceExperience() {
               initial={{ opacity: 0, scale: 0.96, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              className="relative z-10 w-full max-w-md rounded-2xl border border-[#3D3232] bg-[#292323] p-6 shadow-2xl"
+              className="relative z-10 w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl"
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-[16px] font-semibold text-[#E9DED6]">
+                  <h3 className="text-[16px] font-semibold text-[var(--foreground)]">
                     {selectedRecord.date}
                   </h3>
-                  <p className="text-[12px] text-[#A88B78]">
+                  <p className="text-[12px] text-[var(--bronze)]">
                     {selectedRecord.day} · {selectedRecord.location}
                   </p>
                 </div>
                 <StatusBadge status={selectedRecord.status} />
               </div>
 
-              <div className="mt-4 space-y-2.5 rounded-xl bg-[#191515] border border-[#3D3232] p-4 text-[13px]">
+              <div className="mt-4 space-y-2.5 rounded-xl bg-[var(--surface-inset)] border border-[var(--border)] p-4 text-[13px]">
                 <div className="flex justify-between">
-                  <span className="text-[#A88B78]">Work Mode</span>
-                  <span className="font-medium text-[#E9DED6]">
+                  <span className="text-[var(--bronze)]">Work Mode</span>
+                  <span className="font-medium text-[var(--foreground)]">
                     {selectedRecord.workMode}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#A88B78]">Check-In</span>
-                  <span className="font-medium text-[#E9DED6]">
+                  <span className="text-[var(--bronze)]">Check-In</span>
+                  <span className="font-medium text-[var(--foreground)]">
                     {selectedRecord.checkIn}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#A88B78]">Check-Out</span>
-                  <span className="font-medium text-[#E9DED6]">
+                  <span className="text-[var(--bronze)]">Check-Out</span>
+                  <span className="font-medium text-[var(--foreground)]">
                     {selectedRecord.checkOut}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#A88B78]">Elapsed Duration</span>
-                  <span className="font-semibold text-[#E9DED6]">
+                  <span className="text-[var(--bronze)]">Elapsed Duration</span>
+                  <span className="font-semibold text-[var(--foreground)]">
                     {selectedRecord.totalHours}
                   </span>
                 </div>
                 {selectedRecord.gpsSummary && (
                   <div className="flex justify-between gap-3">
-                    <span className="text-[#A88B78]">GPS (Client)</span>
-                    <span className="font-mono text-[11px] text-[#E9DED6]/90 text-right">
+                    <span className="text-[var(--bronze)]">GPS (Client)</span>
+                    <span className="font-mono text-[11px] text-[var(--foreground)]/90 text-right">
                       {selectedRecord.gpsSummary}
                     </span>
                   </div>
@@ -1064,14 +1064,14 @@ export function AttendanceExperience() {
                     setSelectedRecord(null);
                     setCorrectionOpen(true);
                   }}
-                  className="text-[13px] font-medium text-[#9B4546] hover:text-[#E9DED6]"
+                  className="text-[13px] font-medium text-[#9B4546] hover:text-[var(--foreground)]"
                 >
                   Request correction for this date
                 </button>
                 <button
                   type="button"
                   onClick={() => setSelectedRecord(null)}
-                  className="rounded-lg border border-[#3D3232] bg-[#191515] px-3.5 py-1.5 text-[13px] font-medium text-[#E9DED6] hover:bg-[#211C1C]"
+                  className="rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--foreground)] hover:bg-[#211C1C]"
                 >
                   Close
                 </button>
@@ -1096,16 +1096,16 @@ export function AttendanceExperience() {
               initial={{ opacity: 0, scale: 0.96, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              className="relative z-10 w-full max-w-md rounded-2xl border border-[#3D3232] bg-[#292323] p-6 shadow-2xl"
+              className="relative z-10 w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl"
             >
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-[16px] font-semibold text-[#E9DED6]">
+                <h3 className="text-[16px] font-semibold text-[var(--foreground)]">
                   Submit Attendance Correction
                 </h3>
                 <button
                   type="button"
                   onClick={() => setCorrectionOpen(false)}
-                  className="rounded-lg p-1 text-[#A88B78] hover:bg-[#191515]"
+                  className="rounded-lg p-1 text-[var(--bronze)] hover:bg-[var(--surface-inset)]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -1114,23 +1114,23 @@ export function AttendanceExperience() {
               {corSuccess ? (
                 <div className="py-8 text-center">
                   <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-400" />
-                  <p className="mt-2 text-[14px] font-semibold text-[#E9DED6]">
+                  <p className="mt-2 text-[14px] font-semibold text-[var(--foreground)]">
                     Correction Request Submitted
                   </p>
-                  <p className="text-[12px] text-[#A88B78]">
-                    Recorded as an auditable request for manager review.
+                  <p className="text-[12px] text-[var(--bronze)]">
+                    Submitted for manager review.
                   </p>
                 </div>
               ) : (
                 <form onSubmit={handleCorrectionSubmit} className="space-y-3.5">
                   <div>
-                    <label className="block text-[12px] font-medium text-[#E9DED6] mb-1">
+                    <label className="block text-[12px] font-medium text-[var(--foreground)] mb-1">
                       Affected Date
                     </label>
                     <select
                       value={corDateKey}
                       onChange={(e) => setCorDateKey(e.target.value)}
-                      className="w-full rounded-lg border border-[#3D3232] bg-[#191515] px-3 py-2 text-[13px] text-[#E9DED6] focus:border-[#9B4546] focus:outline-none"
+                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] px-3 py-2 text-[13px] text-[var(--foreground)] focus:border-[#9B4546] focus:outline-none"
                     >
                       {history.map((h) => (
                         <option key={h.id} value={h.dateKey}>
@@ -1141,7 +1141,7 @@ export function AttendanceExperience() {
                   </div>
 
                   <div>
-                    <label className="block text-[12px] font-medium text-[#E9DED6] mb-1">
+                    <label className="block text-[12px] font-medium text-[var(--foreground)] mb-1">
                       Correction Type
                     </label>
                     <select
@@ -1149,7 +1149,7 @@ export function AttendanceExperience() {
                       onChange={(e) =>
                         setCorType(e.target.value as CorrectionType)
                       }
-                      className="w-full rounded-lg border border-[#3D3232] bg-[#191515] px-3 py-2 text-[13px] text-[#E9DED6] focus:border-[#9B4546] focus:outline-none"
+                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] px-3 py-2 text-[13px] text-[var(--foreground)] focus:border-[#9B4546] focus:outline-none"
                     >
                       <option value="Missed Check-Out">Missed Check-Out</option>
                       <option value="Missed Check-In">Missed Check-In</option>
@@ -1161,7 +1161,7 @@ export function AttendanceExperience() {
                   </div>
 
                   <div>
-                    <label className="block text-[12px] font-medium text-[#E9DED6] mb-1">
+                    <label className="block text-[12px] font-medium text-[var(--foreground)] mb-1">
                       Requested Correction
                     </label>
                     <input
@@ -1170,12 +1170,12 @@ export function AttendanceExperience() {
                       value={corChange}
                       onChange={(e) => setCorChange(e.target.value)}
                       placeholder="e.g. Adjust check-out to 06:20 PM"
-                      className="w-full rounded-lg border border-[#3D3232] bg-[#191515] px-3 py-2 text-[13px] text-[#E9DED6] focus:border-[#9B4546] focus:outline-none"
+                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] px-3 py-2 text-[13px] text-[var(--foreground)] focus:border-[#9B4546] focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[12px] font-medium text-[#E9DED6] mb-1">
+                    <label className="block text-[12px] font-medium text-[var(--foreground)] mb-1">
                       Reason
                     </label>
                     <textarea
@@ -1184,7 +1184,7 @@ export function AttendanceExperience() {
                       value={corReason}
                       onChange={(e) => setCorReason(e.target.value)}
                       placeholder="Explain why this adjustment is needed..."
-                      className="w-full rounded-lg border border-[#3D3232] bg-[#191515] px-3 py-2 text-[13px] text-[#E9DED6] focus:border-[#9B4546] focus:outline-none"
+                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] px-3 py-2 text-[13px] text-[var(--foreground)] focus:border-[#9B4546] focus:outline-none"
                     />
                   </div>
 
@@ -1192,13 +1192,13 @@ export function AttendanceExperience() {
                     <button
                       type="button"
                       onClick={() => setCorrectionOpen(false)}
-                      className="min-h-[40px] rounded-lg border border-[#3D3232] bg-[#191515] px-4 py-2 text-[13px] font-medium text-[#E9DED6] hover:bg-[#211C1C]"
+                      className="min-h-[40px] rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] px-4 py-2 text-[13px] font-medium text-[var(--foreground)] hover:bg-[#211C1C]"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
-                      className="min-h-[40px] rounded-lg bg-[#641E26] px-4 py-2 text-[13px] font-semibold text-[#E9DED6] hover:bg-[#81343A]"
+                      className="min-h-[40px] rounded-lg bg-[#641E26] px-4 py-2 text-[13px] font-semibold text-white hover:bg-[#81343A]"
                     >
                       Submit Request
                     </button>

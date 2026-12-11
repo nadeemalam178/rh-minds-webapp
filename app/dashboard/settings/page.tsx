@@ -99,7 +99,7 @@ export default function SettingsPage() {
           <div className="p-5 space-y-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div>
-                <label className="block text-[12px] font-medium text-[#E9DED6]/80 mb-1">
+                <label className="block text-[12px] font-medium text-[var(--foreground)]/80 mb-1">
                   Shift Start
                 </label>
                 <input
@@ -108,11 +108,11 @@ export default function SettingsPage() {
                   onChange={(e) =>
                     updateSettings({ shiftStartTime: e.target.value }, actor)
                   }
-                  className="w-full rounded-lg border border-[#3D3232] bg-[#191515] px-3 py-2 text-[13px] text-[#E9DED6]"
+                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] px-3 py-2 text-[13px] text-[var(--foreground)]"
                 />
               </div>
               <div>
-                <label className="block text-[12px] font-medium text-[#E9DED6]/80 mb-1">
+                <label className="block text-[12px] font-medium text-[var(--foreground)]/80 mb-1">
                   Late After (09:30 not late)
                 </label>
                 <input
@@ -121,11 +121,11 @@ export default function SettingsPage() {
                   onChange={(e) =>
                     updateSettings({ lateThresholdTime: e.target.value }, actor)
                   }
-                  className="w-full rounded-lg border border-[#3D3232] bg-[#191515] px-3 py-2 text-[13px] text-[#E9DED6]"
+                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] px-3 py-2 text-[13px] text-[var(--foreground)]"
                 />
               </div>
               <div>
-                <label className="block text-[12px] font-medium text-[#E9DED6]/80 mb-1">
+                <label className="block text-[12px] font-medium text-[var(--foreground)]/80 mb-1">
                   Minimum Shift (Minutes)
                 </label>
                 <input
@@ -139,11 +139,11 @@ export default function SettingsPage() {
                       actor
                     )
                   }
-                  className="w-full rounded-lg border border-[#3D3232] bg-[#191515] px-3 py-2 text-[13px] text-[#E9DED6]"
+                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] px-3 py-2 text-[13px] text-[var(--foreground)]"
                 />
               </div>
               <div>
-                <label className="block text-[12px] font-medium text-[#E9DED6]/80 mb-1">
+                <label className="block text-[12px] font-medium text-[var(--foreground)]/80 mb-1">
                   Weekly Off
                 </label>
                 <select
@@ -158,7 +158,7 @@ export default function SettingsPage() {
                       actor
                     )
                   }
-                  className="w-full rounded-lg border border-[#3D3232] bg-[#191515] px-3 py-2 text-[13px] text-[#E9DED6]"
+                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface-inset)] px-3 py-2 text-[13px] text-[var(--foreground)]"
                 >
                   <option value="Sunday">Sunday</option>
                   <option value="Saturday & Sunday">Saturday &amp; Sunday</option>
@@ -167,7 +167,7 @@ export default function SettingsPage() {
             </div>
 
             <div className="flex flex-wrap gap-5 pt-1 text-[13px]">
-              <label className="inline-flex items-center gap-2 text-[#E9DED6] cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-[var(--foreground)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={settings.includeBreaksInShift}
@@ -181,7 +181,7 @@ export default function SettingsPage() {
                 />
                 Include breaks in 540-minute elapsed duration
               </label>
-              <label className="inline-flex items-center gap-2 text-[#E9DED6] cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-[var(--foreground)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={settings.allowRemoteCheckIn}
@@ -195,7 +195,7 @@ export default function SettingsPage() {
                 />
                 Allow remote check-in
               </label>
-              <label className="inline-flex items-center gap-2 text-[#E9DED6] cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-[var(--foreground)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={settings.captureGpsOnEvents}

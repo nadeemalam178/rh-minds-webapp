@@ -65,7 +65,7 @@ export function OwnerAdminDashboard() {
         </span>
       </div>
 
-      {/* Finora-inspired Hero Summary Card */}
+      {/* Hero Summary Card */}
       <div className="rh-hero-gradient rounded-3xl p-6 sm:p-7 text-white shadow-[0_14px_34px_rgba(200,30,36,0.22)]">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
@@ -113,7 +113,7 @@ export function OwnerAdminDashboard() {
         </div>
       </div>
 
-      {/* 4 Finora Quick Action Tiles */}
+      {/* Quick Action Tiles */}
       <div className="grid grid-cols-4 gap-3">
         {[
           {

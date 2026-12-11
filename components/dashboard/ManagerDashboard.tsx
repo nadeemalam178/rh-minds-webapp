@@ -90,13 +90,13 @@ export function ManagerDashboard() {
       {/* Page Title & Primary Action */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-[12px] sm:text-[13px] font-medium text-[#A88B78]">
+          <p className="text-[12px] sm:text-[13px] font-medium text-[var(--bronze)]">
             {formatCurrentDate()}
           </p>
-          <h2 className="mt-1 text-[22px] sm:text-[26px] font-bold tracking-tight leading-tight text-[#E9DED6]">
+          <h2 className="mt-1 text-[22px] sm:text-[26px] font-bold tracking-tight leading-tight text-[var(--foreground)]">
             Team Operations · {managedTeam?.name ?? user?.team}
           </h2>
-          <p className="mt-1 text-[13px] text-[#A88B78]">
+          <p className="mt-1 text-[13px] text-[var(--bronze)]">
             {directReports.length} active direct reports · Scoped to{" "}
             {user?.name}
           </p>
@@ -104,7 +104,7 @@ export function ManagerDashboard() {
 
         <Link
           href="/dashboard/team"
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 self-start sm:self-auto rounded-xl bg-[#641E26] px-4 py-2 text-[14px] font-semibold text-[#E9DED6] ring-1 ring-[#9B4546]/50 transition-colors hover:bg-[#81343A]"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 self-start sm:self-auto rounded-xl bg-[#641E26] px-4 py-2 text-[14px] font-semibold text-white ring-1 ring-[#9B4546]/50 transition-colors hover:bg-[#81343A]"
         >
           Team Attendance ({unreadTeamMessages} unread msgs · {relevantAnnouncements.length} announcements)
           <ArrowUpRight className="h-4 w-4" />
@@ -154,7 +154,7 @@ export function ManagerDashboard() {
               action={
                 <Link
                   href="/dashboard/team"
-                  className="inline-flex items-center gap-1 text-[13px] font-medium text-[#E9DED6] hover:text-[#9B4546]"
+                  className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--foreground)] hover:text-[#9B4546]"
                 >
                   Full details
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -164,7 +164,7 @@ export function ManagerDashboard() {
             <div className="overflow-x-auto">
               <table className="w-full text-left">
                 <thead>
-                  <tr className="border-b border-[#3D3232] bg-[#1C1818] text-[11px] font-semibold uppercase tracking-wider text-[#A88B78]">
+                  <tr className="border-b border-[var(--border)] bg-[#1C1818] text-[11px] font-semibold uppercase tracking-wider text-[var(--bronze)]">
                     <th className="px-4 py-2.5">Member</th>
                     <th className="px-4 py-2.5">Mode</th>
                     <th className="px-4 py-2.5">Check-In</th>
@@ -172,12 +172,12 @@ export function ManagerDashboard() {
                     <th className="px-4 py-2.5 text-right">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#3D3232]/70 text-[13px]">
+                <tbody className="divide-y divide-[var(--border)]/70 text-[13px]">
                   {directReports.length === 0 ? (
                     <tr>
                       <td
                         colSpan={5}
-                        className="px-4 py-8 text-center text-[#A88B78]"
+                        className="px-4 py-8 text-center text-[var(--bronze)]"
                       >
                         No active direct reports assigned.
                       </td>
@@ -189,22 +189,22 @@ export function ManagerDashboard() {
                           <div className="flex items-center gap-2.5">
                             <Avatar initials={member.avatarInitials} size="sm" />
                             <div>
-                              <p className="font-semibold text-[#E9DED6]">
+                              <p className="font-semibold text-[var(--foreground)]">
                                 {member.fullName}
                               </p>
-                              <p className="text-[11px] text-[#A88B78]">
+                              <p className="text-[11px] text-[var(--bronze)]">
                                 {member.designation}
                               </p>
                             </div>
                           </div>
                         </td>
-                        <td className="px-4 py-2.5 whitespace-nowrap text-[#A88B78]">
+                        <td className="px-4 py-2.5 whitespace-nowrap text-[var(--bronze)]">
                           {member.workMode}
                         </td>
-                        <td className="px-4 py-2.5 whitespace-nowrap text-[#E9DED6] tabular-nums">
+                        <td className="px-4 py-2.5 whitespace-nowrap text-[var(--foreground)] tabular-nums">
                           {member.checkInTime ?? "—"}
                         </td>
-                        <td className="px-4 py-2.5 whitespace-nowrap font-medium text-[#E9DED6] tabular-nums">
+                        <td className="px-4 py-2.5 whitespace-nowrap font-medium text-[var(--foreground)] tabular-nums">
                           {member.hoursLogged}
                         </td>
                         <td className="px-4 py-2.5 whitespace-nowrap text-right">
@@ -223,28 +223,28 @@ export function ManagerDashboard() {
             <Card variant="obsidian" className="overflow-hidden">
               <CardHeader
                 title="Pending Corrections"
-                subtitle="Auditable attendance reviews"
+                subtitle="Pending attendance reviews"
               />
-              <div className="divide-y divide-[#3D3232]/70">
+              <div className="divide-y divide-[var(--border)]/70">
                 {pendingCorrections.length === 0 ? (
-                  <p className="px-5 py-6 text-center text-[12px] text-[#A88B78]">
+                  <p className="px-5 py-6 text-center text-[12px] text-[var(--bronze)]">
                     All correction requests reviewed.
                   </p>
                 ) : (
                   pendingCorrections.map((cor) => (
                     <div key={cor.id} className="p-4 space-y-2">
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-[13px] font-semibold text-[#E9DED6]">
+                        <p className="text-[13px] font-semibold text-[var(--foreground)]">
                           {cor.employeeName}
                         </p>
                         <span className="rounded bg-amber-950/80 px-2 py-0.5 text-[10px] font-semibold text-amber-300">
                           {cor.correctionType}
                         </span>
                       </div>
-                      <p className="text-[11px] text-[#A88B78]">
+                      <p className="text-[11px] text-[var(--bronze)]">
                         {cor.dateLabel} · Original: {cor.originalSummary}
                       </p>
-                      <p className="text-[12px] font-medium text-[#E9DED6]">
+                      <p className="text-[12px] font-medium text-[var(--foreground)]">
                         Requested: {cor.requestedChange}
                       </p>
                       <input
@@ -257,7 +257,7 @@ export function ManagerDashboard() {
                           }))
                         }
                         placeholder="Decision note..."
-                        className="w-full rounded-lg border border-[#3D3232] bg-[#111111] px-2.5 py-1.5 text-[12px] text-[#E9DED6] placeholder:text-[#A88B78]/60 focus:border-[#9B4546] focus:outline-none"
+                        className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12px] text-[var(--foreground)] placeholder:text-[var(--bronze)]/60 focus:border-[#9B4546] focus:outline-none"
                       />
                       <div className="flex gap-2">
                         <button
@@ -285,7 +285,7 @@ export function ManagerDashboard() {
                               decisionNotes[cor.id] ?? ""
                             )
                           }
-                          className="inline-flex min-h-[36px] flex-1 items-center justify-center gap-1 rounded-lg border border-[#3D3232] bg-[#292323] px-3 py-1.5 text-[12px] font-medium text-[#E9DED6] hover:bg-[#332A2A]"
+                          className="inline-flex min-h-[36px] flex-1 items-center justify-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] hover:bg-[#332A2A]"
                         >
                           <X className="h-3.5 w-3.5" />
                           Reject
@@ -304,15 +304,15 @@ export function ManagerDashboard() {
                 action={
                   <Link
                     href="/dashboard/leave-approvals"
-                    className="text-[12px] font-medium text-[#E9DED6] hover:text-[#9B4546]"
+                    className="text-[12px] font-medium text-[var(--foreground)] hover:text-[#9B4546]"
                   >
                     Queue
                   </Link>
                 }
               />
-              <div className="divide-y divide-[#3D3232]/70">
+              <div className="divide-y divide-[var(--border)]/70">
                 {pendingLeaveApps.length === 0 ? (
-                  <p className="px-5 py-6 text-center text-[12px] text-[#A88B78]">
+                  <p className="px-5 py-6 text-center text-[12px] text-[var(--bronze)]">
                     No pending team leave requests.
                   </p>
                 ) : (
@@ -321,10 +321,10 @@ export function ManagerDashboard() {
                       <div className="flex items-center gap-2.5">
                         <Avatar initials={req.employeeInitials} size="sm" />
                         <div className="min-w-0">
-                          <p className="text-[13px] font-semibold text-[#E9DED6] truncate">
+                          <p className="text-[13px] font-semibold text-[var(--foreground)] truncate">
                             {req.employeeName}
                           </p>
-                          <p className="text-[12px] text-[#A88B78] truncate">
+                          <p className="text-[12px] text-[var(--bronze)] truncate">
                             {req.leaveCode} · {req.days}d ({req.startDate})
                           </p>
                         </div>
@@ -340,7 +340,7 @@ export function ManagerDashboard() {
                               ""
                             )
                           }
-                          className="inline-flex min-h-[36px] flex-1 items-center justify-center gap-1 rounded-lg bg-[#641E26] px-3 py-1.5 text-[12px] font-medium text-[#E9DED6] hover:bg-[#81343A]"
+                          className="inline-flex min-h-[36px] flex-1 items-center justify-center gap-1 rounded-lg bg-[#641E26] px-3 py-1.5 text-[12px] font-medium text-white hover:bg-[#81343A]"
                         >
                           <Check className="h-3.5 w-3.5" />
                           Approve
@@ -355,7 +355,7 @@ export function ManagerDashboard() {
                               ""
                             )
                           }
-                          className="inline-flex min-h-[36px] flex-1 items-center justify-center gap-1 rounded-lg border border-[#3D3232] bg-[#1C1818] px-3 py-1.5 text-[12px] font-medium text-[#E9DED6] hover:bg-[#292323]"
+                          className="inline-flex min-h-[36px] flex-1 items-center justify-center gap-1 rounded-lg border border-[var(--border)] bg-[#1C1818] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] hover:bg-[var(--surface)]"
                         >
                           <X className="h-3.5 w-3.5" />
                           Decline

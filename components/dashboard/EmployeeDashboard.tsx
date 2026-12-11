@@ -99,7 +99,7 @@ export function EmployeeDashboard() {
 
   return (
     <div className="space-y-6">
-      {/* Finora-style Greeting Header */}
+      {/* Greeting Header */}
       <div className="flex items-center justify-between gap-3">
         <div>
           <p className="text-[13px] font-medium text-[var(--bronze)]">
@@ -114,7 +114,7 @@ export function EmployeeDashboard() {
         </span>
       </div>
 
-      {/* Signature Finora-inspired Hero Shift Card */}
+      {/* Hero Shift Card */}
       <div className="rh-hero-gradient relative overflow-hidden rounded-3xl p-6 sm:p-7 text-white shadow-[0_14px_34px_rgba(200,30,36,0.22)]">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1">
@@ -225,7 +225,7 @@ export function EmployeeDashboard() {
         )}
       </div>
 
-      {/* 4 Finora-Style Quick Action Tiles */}
+      {/* Quick Action Tiles */}
       <div className="grid grid-cols-4 gap-3">
         {[
           {
@@ -278,7 +278,7 @@ export function EmployeeDashboard() {
 
       {/* Activity & Leave Status */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-        {/* Finora-Style Recent Attendance List */}
+        {/* Recent Attendance List */}
         <Card className="lg:col-span-2 overflow-hidden">
           <CardHeader
             title="Recent Attendance"

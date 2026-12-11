@@ -166,7 +166,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     async (email: string, password: string) => {
       const supabase = createSupabaseBrowserClient();
       if (!supabase) {
-        return { ok: false, error: "Supabase client is not configured." };
+        return { ok: false, error: "Sign-in service is temporarily unavailable. Please contact your administrator." };
       }
       const { error } = await supabase.auth.signInWithPassword({
         email: email.trim(),

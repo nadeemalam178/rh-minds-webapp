@@ -78,6 +78,13 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+}
+
 *:focus-visible {
   outline: 2px solid var(--oxblood);
   outline-offset: 2px;
