@@ -292,10 +292,72 @@ export function EmployeeDashboard() {
               </Link>
             }
           />
+          {history.length > 0 && (
+            <div className="border-b border-[var(--border-subtle)] bg-[var(--surface-inset)]/40 px-5 py-3">
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--bronze)]">
+                  Recent 7-Day Pulse
+                </span>
+                <div className="flex items-center gap-3 text-[10px] text-[var(--bronze)]">
+                  <span className="inline-flex items-center gap-1">
+                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                    On Time
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <span className="h-2 w-2 rounded-full bg-amber-500" />
+                    Late
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <span className="h-2 w-2 rounded-full bg-[#C81E24]" />
+                    Absent
+                  </span>
+                </div>
+              </div>
+              <div className="grid grid-cols-7 gap-1.5">
+                {history
+                  .slice(0, 7)
+                  .reverse()
+                  .map((dayRow) => {
+                    const dotColor =
+                      dayRow.status === "present"
+                        ? "bg-emerald-500"
+                        : dayRow.status === "late" ||
+                            dayRow.status === "incomplete"
+                          ? "bg-amber-500"
+                          : dayRow.status === "absent"
+                            ? "bg-[#C81E24]"
+                            : "bg-[var(--bronze)]/40";
+                    return (
+                      <div
+                        key={`pulse-${dayRow.id}`}
+                        title={`${dayRow.date}: ${dayRow.status} (${dayRow.totalHours})`}
+                        className="flex flex-col items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] py-2 px-1"
+                      >
+                        <span className="text-[10px] font-semibold text-[var(--bronze)]">
+                          {dayRow.day}
+                        </span>
+                        <span className={cn("h-2.5 w-2.5 rounded-full", dotColor)} />
+                        <span className="text-[10px] font-medium text-[var(--foreground)] tabular-nums">
+                          {dayRow.date.split(" ")[0]}
+                        </span>
+                      </div>
+                    );
+                  })}
+              </div>
+            </div>
+          )}
           {history.length === 0 ? (
-            <div className="p-8 text-center text-sm text-[var(--bronze)]">
-              No attendance records yet. Tap Check In above to record your first
-              shift.
+            <div className="p-10 text-center space-y-2.5">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--surface-inset)] text-[var(--bronze)]">
+                <Clock className="h-5 w-5" />
+              </div>
+              <p className="text-sm font-semibold text-[var(--foreground)]">
+                No shifts recorded yet
+              </p>
+              <p className="text-xs text-[var(--bronze)] max-w-xs mx-auto">
+                Tap Check In above to start your shift and build your attendance
+                timeline.
+              </p>
             </div>
           ) : (
             <div className="divide-y divide-[var(--border-subtle)]">

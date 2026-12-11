@@ -47,6 +47,9 @@ export function OwnerAdminDashboard() {
 
   const attendancePct =
     totalCount > 0 ? Math.round((presentCount / totalCount) * 100) : 0;
+  const onTimeCount = Math.max(0, presentCount - lateCount);
+  const onTimePct =
+    presentCount > 0 ? Math.round((onTimeCount / presentCount) * 100) : 0;
 
   return (
     <div className="space-y-6">
@@ -79,6 +82,11 @@ export function OwnerAdminDashboard() {
               <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">
                 {presentCount} / {totalCount} Checked In
               </span>
+              {presentCount > 0 && (
+                <span className="rounded-full bg-emerald-400/20 border border-emerald-300/30 px-2.5 py-1 text-xs font-semibold text-emerald-100">
+                  {onTimePct}% On Time
+                </span>
+              )}
             </div>
           </div>
 
@@ -87,7 +95,53 @@ export function OwnerAdminDashboard() {
           </span>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {totalCount > 0 && (
+          <div className="mt-5 space-y-1.5">
+            <div className="flex h-2 w-full overflow-hidden rounded-full bg-white/15">
+              {onTimeCount > 0 && (
+                <div
+                  className="h-full bg-emerald-400 transition-all duration-300"
+                  style={{ width: `${(onTimeCount / totalCount) * 100}%` }}
+                  title={`On Time: ${onTimeCount}`}
+                />
+              )}
+              {lateCount > 0 && (
+                <div
+                  className="h-full bg-amber-300 transition-all duration-300"
+                  style={{ width: `${(lateCount / totalCount) * 100}%` }}
+                  title={`Late: ${lateCount}`}
+                />
+              )}
+              {leaveCount > 0 && (
+                <div
+                  className="h-full bg-sky-300 transition-all duration-300"
+                  style={{ width: `${(leaveCount / totalCount) * 100}%` }}
+                  title={`On Leave: ${leaveCount}`}
+                />
+              )}
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-white/75">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                On Time ({onTimeCount})
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-amber-300" />
+                Late ({lateCount})
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-sky-300" />
+                On Leave ({leaveCount})
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-white/30" />
+                Absent ({absentCount})
+              </span>
+            </div>
+          </div>
+        )}
+
+        <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
             { label: "Present", val: presentCount, icon: UserCheck },
             { label: "Late (>09:30)", val: lateCount, icon: Clock },
