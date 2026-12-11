@@ -236,16 +236,18 @@ export function AttendanceProvider({
   const [orgHistory, setOrgHistory] = useState<OrgAttendanceRow[]>([]);
   const [corrections, setCorrections] = useState<CorrectionRequest[]>([]);
 
+  const userRole = user?.role;
+
   const loadFromSupabase = useCallback(async () => {
     if (isDemo || !organizationId) return;
-    if (!membershipId && user?.role !== "owner_admin") return;
+    if (!membershipId && userRole !== "owner_admin") return;
     try {
       const supabase = createSupabaseBrowserClient();
       if (!supabase) return;
       const todayKey = getDateKey();
 
       const orgQuery =
-        user?.role === "owner_admin"
+        userRole === "owner_admin"
           ? supabase
               .from("attendance_records")
               .select(
@@ -468,38 +470,40 @@ export function AttendanceProvider({
     } catch {
       // Keep current state on network failure
     }
-  }, [isDemo, organizationId, membershipId, user?.role]);
+  }, [isDemo, organizationId, membershipId, userRole]);
 
   // Hydrate from localStorage (demo) or Supabase (live)
   useEffect(() => {
-    setNowMs(Date.now());
-    if (!isDemo) {
-      setSession(null);
-      setLiveHistory([]);
-      setCorrections([]);
-      if (organizationId && (membershipId || user?.role === "owner_admin")) {
-        void loadFromSupabase();
-      }
-      return;
-    }
-
-    try {
-      const savedSession = localStorage.getItem(SESSION_KEY);
-      if (savedSession) {
-        const parsed = JSON.parse(savedSession) as ActiveAttendanceSession;
-        if (parsed.dateKey === getDateKey()) {
-          setSession(parsed);
-          setGpsState(parsed.gpsState ?? "permission_required");
+    queueMicrotask(() => {
+      setNowMs(Date.now());
+      if (!isDemo) {
+        setSession(null);
+        setLiveHistory([]);
+        setCorrections([]);
+        if (organizationId && (membershipId || userRole === "owner_admin")) {
+          void loadFromSupabase();
         }
+        return;
       }
-      const savedCorrections = localStorage.getItem(CORRECTIONS_KEY);
-      if (savedCorrections) {
-        setCorrections(JSON.parse(savedCorrections) as CorrectionRequest[]);
+
+      try {
+        const savedSession = localStorage.getItem(SESSION_KEY);
+        if (savedSession) {
+          const parsed = JSON.parse(savedSession) as ActiveAttendanceSession;
+          if (parsed.dateKey === getDateKey()) {
+            setSession(parsed);
+            setGpsState(parsed.gpsState ?? "permission_required");
+          }
+        }
+        const savedCorrections = localStorage.getItem(CORRECTIONS_KEY);
+        if (savedCorrections) {
+          setCorrections(JSON.parse(savedCorrections) as CorrectionRequest[]);
+        }
+      } catch {
+        // Ignore storage errors
       }
-    } catch {
-      // Ignore storage errors
-    }
-  }, [isDemo, organizationId, membershipId, user?.role, loadFromSupabase]);
+    });
+  }, [isDemo, organizationId, membershipId, userRole, loadFromSupabase]);
 
   // Persist session in demo mode only
   useEffect(() => {
@@ -696,6 +700,7 @@ export function AttendanceProvider({
       isDemo,
       organizationId,
       membershipId,
+      settings.captureGpsOnEvents,
       loadFromSupabase,
     ]
   );
@@ -834,7 +839,7 @@ export function AttendanceProvider({
     };
 
     return [todayRecord, ...base];
-  }, [session, elapsedMinutes, isDemo, liveHistory]);
+  }, [session, elapsedMinutes, liveHistory]);
 
   const value = useMemo<AttendanceContextValue>(
     () => ({

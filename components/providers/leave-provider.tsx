@@ -416,33 +416,37 @@ export function LeaveProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!isDemo) {
-      setApplications([]);
-      setHolidays([]);
-      setBalances({});
-      setAdjustments([]);
-      if (organizationId) {
-        void loadFromSupabase().finally(() => setHydrated(true));
-      } else {
-        setHydrated(true);
-      }
+      queueMicrotask(() => {
+        setApplications([]);
+        setHolidays([]);
+        setBalances({});
+        setAdjustments([]);
+        if (organizationId) {
+          void loadFromSupabase().finally(() => setHydrated(true));
+        } else {
+          setHydrated(true);
+        }
+      });
       return;
     }
 
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as LeaveSnapshot;
-        if (parsed.applications) setApplications(parsed.applications);
-        if (parsed.policies) setPolicies(parsed.policies);
-        if (parsed.holidays) setHolidays(parsed.holidays);
-        if (parsed.balances) setBalances(parsed.balances);
-        if (parsed.adjustments) setAdjustments(parsed.adjustments);
+    queueMicrotask(() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as LeaveSnapshot;
+          if (parsed.applications) setApplications(parsed.applications);
+          if (parsed.policies) setPolicies(parsed.policies);
+          if (parsed.holidays) setHolidays(parsed.holidays);
+          if (parsed.balances) setBalances(parsed.balances);
+          if (parsed.adjustments) setAdjustments(parsed.adjustments);
+        }
+      } catch {
+        // Ignore
+      } finally {
+        setHydrated(true);
       }
-    } catch {
-      // Ignore
-    } finally {
-      setHydrated(true);
-    }
+    });
   }, [isDemo, organizationId, loadFromSupabase]);
 
   useEffect(() => {

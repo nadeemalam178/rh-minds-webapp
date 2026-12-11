@@ -18,9 +18,7 @@ import {
   LogOut,
   MapPin,
   Navigation,
-  RotateCcw,
   ShieldAlert,
-  SlidersHorizontal,
   X,
 } from "lucide-react";
 import { useAuth } from "@/components/providers/auth-provider";

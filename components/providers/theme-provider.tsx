@@ -50,10 +50,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       // Ignore storage errors
     }
 
-    setPreferenceState(saved);
     const resolved = saved === "system" ? getSystemTheme() : saved;
-    setResolvedTheme(resolved);
     applyThemeToDocument(resolved);
+    queueMicrotask(() => {
+      setPreferenceState(saved);
+      setResolvedTheme(resolved);
+    });
   }, []);
 
   useEffect(() => {

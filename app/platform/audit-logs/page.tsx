@@ -77,7 +77,9 @@ export default function PlatformAuditLogsPage() {
   }, [page, organizationId, actor, action, fromDate, toDate]);
 
   useEffect(() => {
-    void loadLogs();
+    queueMicrotask(() => {
+      void loadLogs();
+    });
   }, [loadLogs]);
 
   return (

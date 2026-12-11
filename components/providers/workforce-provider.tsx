@@ -265,30 +265,34 @@ export function WorkforceProvider({
 
   useEffect(() => {
     if (!isDemo) {
-      setEmployees([]);
-      setDepartments([]);
-      setTeams([]);
-      if (organizationId) {
-        void loadFromSupabase().finally(() => setHydrated(true));
-      } else {
-        setHydrated(true);
-      }
+      queueMicrotask(() => {
+        setEmployees([]);
+        setDepartments([]);
+        setTeams([]);
+        if (organizationId) {
+          void loadFromSupabase().finally(() => setHydrated(true));
+        } else {
+          setHydrated(true);
+        }
+      });
       return;
     }
 
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as WorkforceSnapshot;
-        if (parsed.employees?.length) setEmployees(parsed.employees);
-        if (parsed.departments?.length) setDepartments(parsed.departments);
-        if (parsed.teams?.length) setTeams(parsed.teams);
+    queueMicrotask(() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as WorkforceSnapshot;
+          if (parsed.employees?.length) setEmployees(parsed.employees);
+          if (parsed.departments?.length) setDepartments(parsed.departments);
+          if (parsed.teams?.length) setTeams(parsed.teams);
+        }
+      } catch {
+        // Ignore storage errors
+      } finally {
+        setHydrated(true);
       }
-    } catch {
-      // Ignore storage errors
-    } finally {
-      setHydrated(true);
-    }
+    });
   }, [isDemo, organizationId, loadFromSupabase]);
 
   useEffect(() => {

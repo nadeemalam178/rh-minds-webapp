@@ -108,28 +108,30 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (isDemo) {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw) as Partial<OrganizationSettings>;
-          setSettings((prev) => ({ ...prev, ...parsed }));
+      queueMicrotask(() => {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw) as Partial<OrganizationSettings>;
+            setSettings((prev) => ({ ...prev, ...parsed }));
+          }
+        } catch {
+          // Safe fallback
+        } finally {
+          setHydrated(true);
         }
-      } catch {
-        // Safe fallback
-      } finally {
-        setHydrated(true);
-      }
+      });
       return;
     }
 
     if (!organizationId) {
-      setHydrated(true);
+      queueMicrotask(() => setHydrated(true));
       return;
     }
 
     const supabase = createSupabaseBrowserClient();
     if (!supabase) {
-      setHydrated(true);
+      queueMicrotask(() => setHydrated(true));
       return;
     }
 

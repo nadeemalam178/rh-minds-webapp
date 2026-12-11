@@ -42,7 +42,9 @@ export default function SupabaseLiveAuthPage() {
 
   useEffect(() => {
     if (configured) {
-      refreshServerSession();
+      queueMicrotask(() => {
+        void refreshServerSession();
+      });
     }
   }, [configured]);
 

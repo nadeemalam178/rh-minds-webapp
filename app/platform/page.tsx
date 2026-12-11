@@ -93,7 +93,9 @@ export default function PlatformDashboardPage() {
   }, []);
 
   useEffect(() => {
-    void loadOverview();
+    queueMicrotask(() => {
+      void loadOverview();
+    });
   }, [loadOverview]);
 
   const maxGrowth = Math.max(

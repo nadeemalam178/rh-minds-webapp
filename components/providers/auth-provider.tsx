@@ -145,8 +145,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    loadLiveSession().finally(() => {
-      if (active) setIsHydrated(true);
+    queueMicrotask(() => {
+      void loadLiveSession().finally(() => {
+        if (active) setIsHydrated(true);
+      });
     });
 
     const supabase = createSupabaseBrowserClient();

@@ -129,7 +129,9 @@ export default function PlatformOrganizationDetailPage() {
   }, [orgId]);
 
   useEffect(() => {
-    void loadDetail();
+    queueMicrotask(() => {
+      void loadDetail();
+    });
   }, [loadDetail]);
 
   const handleStatusChange = async () => {

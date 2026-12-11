@@ -206,28 +206,32 @@ export function AnnouncementsProvider({
 
   useEffect(() => {
     if (!isDemo) {
-      setAnnouncements([]);
-      if (organizationId) {
-        void loadFromSupabase().finally(() => setHydrated(true));
-      } else {
-        setHydrated(true);
-      }
+      queueMicrotask(() => {
+        setAnnouncements([]);
+        if (organizationId) {
+          void loadFromSupabase().finally(() => setHydrated(true));
+        } else {
+          setHydrated(true);
+        }
+      });
       return;
     }
 
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as AnnouncementRecord[];
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          setAnnouncements(parsed);
+    queueMicrotask(() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as AnnouncementRecord[];
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            setAnnouncements(parsed);
+          }
         }
+      } catch {
+        // Safe fallback to initial mock data
+      } finally {
+        setHydrated(true);
       }
-    } catch {
-      // Safe fallback to initial mock data
-    } finally {
-      setHydrated(true);
-    }
+    });
   }, [isDemo, organizationId, loadFromSupabase]);
 
   useEffect(() => {

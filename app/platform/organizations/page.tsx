@@ -96,7 +96,9 @@ export default function PlatformOrganizationsPage() {
   }, [search, statusFilter]);
 
   useEffect(() => {
-    void loadOrganizations();
+    queueMicrotask(() => {
+      void loadOrganizations();
+    });
   }, [loadOrganizations]);
 
   useEffect(() => {
@@ -104,7 +106,9 @@ export default function PlatformOrganizationsPage() {
     const params = new URLSearchParams(window.location.search);
     if (params.get("invite") === "rh-minds") {
       const rhOrg = orgs.find((o) => o.isFirstParty || o.slug === "rh-minds");
-      if (rhOrg) setInviteOrg(rhOrg);
+      if (rhOrg) {
+        queueMicrotask(() => setInviteOrg(rhOrg));
+      }
     }
   }, [orgs]);
 

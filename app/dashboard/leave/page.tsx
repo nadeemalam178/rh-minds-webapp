@@ -75,8 +75,14 @@ export default function EmployeeLeavePage() {
     .reduce((sum, a) => sum + a.days, 0);
   const approvedCount = myApps.filter((a) => a.status === "approved").length;
 
-  const activePolicies = policies.filter((p) => p.isActive);
-  const selectedPolicy = activePolicies.find((p) => p.code === leaveCode);
+  const activePolicies = useMemo(
+    () => policies.filter((p) => p.isActive),
+    [policies]
+  );
+  const selectedPolicy = useMemo(
+    () => activePolicies.find((p) => p.code === leaveCode),
+    [activePolicies, leaveCode]
+  );
   const durationPreview = useMemo(
     () =>
       calculateLeaveDuration(

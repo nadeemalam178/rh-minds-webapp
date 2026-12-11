@@ -195,33 +195,37 @@ export function MessagesProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!isDemo) {
-      setConversations([]);
-      setMessages([]);
-      if (organizationId && membershipId) {
-        void loadFromSupabase().finally(() => setHydrated(true));
-      } else {
-        setHydrated(true);
-      }
+      queueMicrotask(() => {
+        setConversations([]);
+        setMessages([]);
+        if (organizationId && membershipId) {
+          void loadFromSupabase().finally(() => setHydrated(true));
+        } else {
+          setHydrated(true);
+        }
+      });
       return;
     }
 
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as Partial<MessagesSnapshot>;
-        if (
-          Array.isArray(parsed.conversations) &&
-          Array.isArray(parsed.messages)
-        ) {
-          setConversations(parsed.conversations);
-          setMessages(parsed.messages);
+    queueMicrotask(() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as Partial<MessagesSnapshot>;
+          if (
+            Array.isArray(parsed.conversations) &&
+            Array.isArray(parsed.messages)
+          ) {
+            setConversations(parsed.conversations);
+            setMessages(parsed.messages);
+          }
         }
+      } catch {
+        // Safe fallback to initial mock data on malformed JSON
+      } finally {
+        setHydrated(true);
       }
-    } catch {
-      // Safe fallback to initial mock data on malformed JSON
-    } finally {
-      setHydrated(true);
-    }
+    });
   }, [isDemo, organizationId, membershipId, loadFromSupabase]);
 
   // Supabase Realtime subscription for live messaging

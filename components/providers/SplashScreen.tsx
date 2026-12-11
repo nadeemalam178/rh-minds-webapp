@@ -16,7 +16,7 @@ export function SplashScreen() {
       if (reducedMotion || sessionStorage.getItem(SPLASH_SESSION_KEY)) {
         return;
       }
-      setVisible(true);
+      queueMicrotask(() => setVisible(true));
     } catch {
       // Ignore sessionStorage restrictions
     }
