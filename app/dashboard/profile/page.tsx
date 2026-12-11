@@ -162,7 +162,7 @@ export default function ProfilePage() {
                     Change Password
                   </h3>
                   <p className="text-xs text-[var(--bronze)]">
-                    Verified securely through Supabase Auth
+                    Verified company account
                   </p>
                 </div>
               </div>

@@ -474,8 +474,8 @@ export function AttendanceExperience() {
           </div>
 
           <div className="border-t border-[#3D3232] pt-3 text-[11px] leading-relaxed text-[#A88B78]">
-            Coordinates are client-reported location data. Location permission is
-            required at check-in.
+            Location is captured once at check-in and check-out when permission
+            is granted.
           </div>
         </Card>
       </div>
@@ -774,7 +774,7 @@ export function AttendanceExperience() {
       <Card variant="obsidian" className="overflow-hidden">
         <CardHeader
           title="Attendance Correction Requests"
-          subtitle="Auditable log — corrections never silently overwrite historical events"
+          subtitle="Verified log — approved corrections are recorded alongside original entries"
           action={
             !isManagerOrAdmin ? (
               <button

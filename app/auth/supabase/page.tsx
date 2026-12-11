@@ -54,7 +54,7 @@ export default function SupabaseLiveAuthPage() {
     setStatusMsg(null);
     const supabase = createSupabaseBrowserClient();
     if (!supabase) {
-      setErrorMsg("Supabase is not configured in .env.local yet.");
+      setErrorMsg("Workspace authentication is temporarily unavailable. Contact your administrator.");
       return;
     }
 
@@ -83,7 +83,7 @@ export default function SupabaseLiveAuthPage() {
         setErrorMsg(error.message);
         return;
       }
-      setStatusMsg("Signed in with Supabase Auth.");
+      setStatusMsg("Signed in successfully.");
       await refreshServerSession();
     }
   };
@@ -128,11 +128,9 @@ export default function SupabaseLiveAuthPage() {
         <div className="rounded-2xl border border-[#3D3232] bg-[#292323] p-6 space-y-4">
           {!configured ? (
             <div className="rounded-xl border border-[#81343A]/60 bg-[#641E26]/30 p-4 text-[13px] text-[#E9DED6]">
-              <p className="font-semibold">Supabase Not Connected Yet</p>
+              <p className="font-semibold">Sign-In Unavailable</p>
               <p className="mt-1 text-[12px] text-[#A88B78]">
-                Create <code className="text-[#E9DED6]">.env.local</code> from{" "}
-                <code className="text-[#E9DED6]">.env.example</code> with your
-                Supabase Project URL and Anon Key, then restart the dev server.
+                Workspace authentication is not active on this environment. Please contact your administrator.
               </p>
             </div>
           ) : me?.authenticated ? (
@@ -256,7 +254,7 @@ export default function SupabaseLiveAuthPage() {
                   type="submit"
                   className="min-h-[44px] w-full rounded-lg bg-[#641E26] py-2.5 text-[13px] font-semibold text-[#E9DED6] hover:bg-[#81343A]"
                 >
-                  {mode === "signin" ? "Sign In with Supabase" : "Create Account"}
+                  {mode === "signin" ? "Sign In" : "Create Account"}
                 </button>
               </form>
             </>

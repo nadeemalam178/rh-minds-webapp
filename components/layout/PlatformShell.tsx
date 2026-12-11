@@ -46,7 +46,7 @@ export function PlatformShell({
 
   const handleSignOut = async () => {
     await fetch("/api/auth/logout", { method: "POST" });
-    router.push("/auth/supabase");
+    router.push("/");
     router.refresh();
   };
 

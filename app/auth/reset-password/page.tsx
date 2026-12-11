@@ -15,13 +15,13 @@ export default function ResetPasswordPage() {
     setError(null);
     const supabase = createSupabaseBrowserClient();
     if (!supabase) {
-      setError("Supabase is not configured in this environment.");
+      setError("Password reset is temporarily unavailable. Please contact your administrator.");
       return;
     }
     const { error: resetErr } = await supabase.auth.resetPasswordForEmail(
       email.trim(),
       {
-        redirectTo: `${window.location.origin}/auth/callback?next=/auth/supabase`,
+        redirectTo: `${window.location.origin}/auth/callback?next=/`,
       }
     );
     if (resetErr) {
@@ -55,7 +55,7 @@ export default function ResetPasswordPage() {
             <CheckCircle2 className="mx-auto h-9 w-9 text-emerald-400" />
             <p className="text-[14px] font-semibold">Recovery Email Sent</p>
             <p className="text-[12px] text-[#A88B78]">
-              Check your inbox for the Supabase password reset link.
+              Check your inbox for the password reset link.
             </p>
           </div>
         ) : (

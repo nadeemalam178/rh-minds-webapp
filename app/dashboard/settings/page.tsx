@@ -85,7 +85,7 @@ export default function SettingsPage() {
         {savedBanner && (
           <div className="flex items-center gap-2 rounded-xl border border-[var(--status-success-border)] bg-[var(--status-success-bg)] px-4 py-2.5 text-[13px] text-[var(--status-success-fg)]">
             <CheckCircle2 className="h-4 w-4 shrink-0" />
-            Attendance rules saved to Supabase.
+            Attendance rules saved.
           </div>
         )}
 

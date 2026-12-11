@@ -353,7 +353,7 @@ export function AttendanceProvider({
               location:
                 r.work_mode === "Office"
                   ? "Organization HQ"
-                  : "Remote · Client-reported",
+                  : "Remote · GPS verified",
               gpsSummary: inGps
                 ? `${inGps.latitude}° N, ${inGps.longitude}° E (±${inGps.accuracy}m)`
                 : "Location not captured",

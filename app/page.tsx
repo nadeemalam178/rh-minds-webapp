@@ -83,7 +83,7 @@ export default function LandingAndLoginPage() {
         <ThemeSwitcher />
       </header>
 
-      {/* Main Content — Finora-inspired Landing + Sign-In */}
+      {/* Main Content */}
       <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 py-6 lg:py-10 flex items-center">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left / Mobile Welcome Hero */}
@@ -106,16 +106,14 @@ export default function LandingAndLoginPage() {
               </p>
             </div>
 
-            {/* Framed RH MINDS Banner Showcase Card */}
-            <div className="rounded-3xl overflow-hidden border border-[var(--border)] bg-[#0A0A0C] shadow-[0_14px_34px_rgba(10,10,12,0.14)]">
-              <div className="p-2 sm:p-3 bg-gradient-to-br from-[#0A0A0C] via-[#17090B] to-[#0A0A0C]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/rh-minds-banner.jpg"
-                  alt="RH MINDS — Strategy, Communication, Impact"
-                  className="w-full h-auto rounded-2xl object-cover"
-                />
-              </div>
+            {/* RH MINDS Banner Showcase Card */}
+            <div className="rounded-3xl overflow-hidden border border-[var(--border)] bg-[#0A0A0C] shadow-[0_16px_40px_rgba(10,10,12,0.16)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/rh-minds-banner.png"
+                alt="RH MINDS — Strategy, Communication, Impact"
+                className="w-full h-auto block object-cover"
+              />
               <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 bg-[#111216] px-4 py-3.5 text-center">
                 <div>
                   <p className="text-xs font-bold text-white flex items-center justify-center gap-1">
@@ -123,28 +121,28 @@ export default function LandingAndLoginPage() {
                     09:00 AM
                   </p>
                   <p className="mt-0.5 text-[11px] text-neutral-400">
-                    09:30 IST Grace
+                    30m grace window
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-white">540 Mins</p>
+                  <p className="text-xs font-bold text-white">9-Hour Shift</p>
                   <p className="mt-0.5 text-[11px] text-neutral-400">
-                    9h Shift Target
+                    Real-time tracking
                   </p>
                 </div>
                 <div>
                   <p className="text-xs font-bold text-white flex items-center justify-center gap-1">
                     <MapPin className="h-3.5 w-3.5 text-[#EF1D25]" />
-                    Event GPS
+                    GPS Verified
                   </p>
                   <p className="mt-0.5 text-[11px] text-neutral-400">
-                    Check-in/out only
+                    Check-in &amp; out
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Mobile Finora Pill CTAs */}
+            {/* Mobile Primary CTAs */}
             <div className="space-y-3 pt-1 lg:hidden">
               <button
                 type="button"
@@ -275,7 +273,7 @@ export default function LandingAndLoginPage() {
               </form>
 
               <p className="mt-5 text-center text-[11px] text-[var(--bronze)]">
-                Secured by Supabase Auth · Installable on Android &amp; Desktop
+                Encrypted company sign-in · Available on mobile &amp; desktop
               </p>
             </div>
           </section>
