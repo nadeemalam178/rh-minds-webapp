@@ -29,13 +29,15 @@ export function validateAttachmentFile(file: File): {
 }
 
 /**
- * Uploads an attachment into the private `attachments` bucket scoped by organization_id.
+ * Uploads an attachment into the private `attachments` bucket scoped by
+ * organization_id and resource scope (membership_id for leave, conversation_id for messages).
  * Never creates public URLs.
  */
 export async function uploadPrivateAttachment(
   organizationId: string,
   folder: "messages" | "leave",
-  file: File
+  file: File,
+  ownerScopeId?: string
 ): Promise<{ ok: boolean; path?: string; error?: string }> {
   const check = validateAttachmentFile(file);
   if (!check.ok) return check;
@@ -46,7 +48,10 @@ export async function uploadPrivateAttachment(
   }
 
   const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-  const objectPath = `${organizationId}/${folder}/${Date.now()}-${safeName}`;
+  const cleanScope = ownerScopeId?.replace(/[^a-zA-Z0-9-]/g, "");
+  const objectPath = cleanScope
+    ? `${organizationId}/${folder}/${cleanScope}/${Date.now()}-${safeName}`
+    : `${organizationId}/${folder}/${Date.now()}-${safeName}`;
 
   const { error } = await supabase.storage
     .from("attachments")

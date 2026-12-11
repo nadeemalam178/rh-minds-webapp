@@ -117,10 +117,10 @@ export async function POST(request: Request) {
     }
   }
 
-  // 3. Look up existing profile by email; invite only genuinely new users
+  // 3. Look up existing profile by email; prevent cross-tenant profile takeover or forced enrollment
   const { data: existingProfile } = await admin
     .from("profiles")
-    .select("id")
+    .select("id, status")
     .ilike("email", normalizedEmail)
     .maybeSingle();
 
@@ -183,18 +183,43 @@ export async function POST(request: Request) {
         { status: 409 }
       );
     }
+
+    // Never allow a tenant Owner Admin to reactivate a suspended/deactivated global account
+    if (existingProfile?.status && existingProfile.status !== "active") {
+      return NextResponse.json(
+        {
+          error:
+            "This account is currently suspended or deactivated and cannot be added.",
+        },
+        { status: 403 }
+      );
+    }
+
+    // Block cross-tenant silent enrollment of users belonging to other organizations or Platform Super Admins
+    if (!auth.ctx.isSuperAdmin) {
+      return NextResponse.json(
+        {
+          error:
+            "An account with this email already exists on the platform. Use an organization-specific email or contact Platform Support.",
+        },
+        { status: 409 }
+      );
+    }
   }
 
-  await admin.from("profiles").upsert(
-    {
-      id: targetUserId,
-      email: normalizedEmail,
-      full_name: body.fullName.trim(),
-      phone: body.phone?.trim() || null,
-      status: "active",
-    },
-    { onConflict: "id" }
-  );
+  // Only create/update global profile for newly provisioned users; never overwrite an existing user's profile
+  if (!existingProfile) {
+    await admin.from("profiles").upsert(
+      {
+        id: targetUserId,
+        email: normalizedEmail,
+        full_name: body.fullName.trim(),
+        phone: body.phone?.trim() || null,
+        status: "active",
+      },
+      { onConflict: "id" }
+    );
+  }
 
   const { data: membership, error: memErr } = await admin
     .from("organization_memberships")
@@ -230,7 +255,7 @@ export async function POST(request: Request) {
 
   await admin.rpc("write_audit_log", {
     p_actor_user_id: auth.ctx.userId,
-    p_actor_role: "owner_admin",
+    p_actor_role: auth.ctx.isSuperAdmin ? "super_admin" : "owner_admin",
     p_organization_id: orgId,
     p_action: "EMPLOYEE_CREATED",
     p_target_table: "organization_memberships",

@@ -26,7 +26,7 @@ import { cn } from "@/lib/utils";
 import type { LeaveApplication, LeaveCategoryCode } from "@/types";
 
 export default function EmployeeLeavePage() {
-  const { user, isDemo, organizationId } = useAuth();
+  const { user, isDemo, organizationId, membershipId } = useAuth();
   const { employees } = useWorkforce();
   const {
     applications,
@@ -599,7 +599,8 @@ export default function EmployeeLeavePage() {
                               const uploaded = await uploadPrivateAttachment(
                                 organizationId,
                                 "leave",
-                                file
+                                file,
+                                membershipId ?? undefined
                               );
                               if (!uploaded.ok) {
                                 setFormError(

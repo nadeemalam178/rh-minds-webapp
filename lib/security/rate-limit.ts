@@ -3,7 +3,26 @@ interface BucketEntry {
   resetAt: number;
 }
 
+const MAX_BUCKETS = 10_000;
 const buckets = new Map<string, BucketEntry>();
+
+function pruneExpiredBuckets(now: number) {
+  for (const [k, entry] of buckets.entries()) {
+    if (entry.resetAt <= now) {
+      buckets.delete(k);
+    }
+  }
+  // Cap map size to prevent unbounded memory growth under IP rotation
+  if (buckets.size >= MAX_BUCKETS) {
+    const overflow = buckets.size - MAX_BUCKETS + 1;
+    let removed = 0;
+    for (const k of buckets.keys()) {
+      buckets.delete(k);
+      removed += 1;
+      if (removed >= overflow) break;
+    }
+  }
+}
 
 export function checkRateLimit(
   key: string,
@@ -14,6 +33,9 @@ export function checkRateLimit(
   const existing = buckets.get(key);
 
   if (!existing || existing.resetAt <= now) {
+    if (buckets.size >= MAX_BUCKETS) {
+      pruneExpiredBuckets(now);
+    }
     buckets.set(key, { count: 1, resetAt: now + windowMs });
     return {
       allowed: true,

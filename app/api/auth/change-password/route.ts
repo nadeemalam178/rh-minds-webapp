@@ -71,5 +71,8 @@ export async function POST(request: Request) {
     );
   }
 
+  // Revoke any other active sessions on other devices after password change
+  await supabase.auth.signOut({ scope: "others" });
+
   return NextResponse.json({ ok: true });
 }

@@ -23,8 +23,31 @@ async function acceptPendingInviteForCurrentUser() {
     };
   }
 
+  if (!user.email_confirmed_at) {
+    return {
+      ok: false as const,
+      status: 403,
+      error: "Please verify your email address before accepting this invitation.",
+    };
+  }
+
   const admin = createSupabaseAdminClient();
   const normalizedEmail = user.email.toLowerCase();
+
+  // Never reactivate a suspended or deactivated global profile via invitation acceptance
+  const { data: existingProfile } = await admin
+    .from("profiles")
+    .select("id, status")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (existingProfile && existingProfile.status !== "active") {
+    return {
+      ok: false as const,
+      status: 403,
+      error: "This user account is suspended or deactivated.",
+    };
+  }
 
   // Find valid pending invitation for this authenticated user's email
   const { data: invite, error: invErr } = await admin
@@ -56,17 +79,19 @@ async function acceptPendingInviteForCurrentUser() {
     };
   }
 
-  // Ensure profile exists and is active
-  await admin.from("profiles").upsert(
-    {
-      id: user.id,
-      email: normalizedEmail,
-      full_name: invite.full_name,
-      phone: invite.phone ?? null,
-      status: "active",
-    },
-    { onConflict: "id" }
-  );
+  // Create profile only if not already present (preserve existing active profile data)
+  if (!existingProfile) {
+    await admin.from("profiles").upsert(
+      {
+        id: user.id,
+        email: normalizedEmail,
+        full_name: invite.full_name,
+        phone: invite.phone ?? null,
+        status: "active",
+      },
+      { onConflict: "id" }
+    );
+  }
 
   // Prevent duplicate active Owner Admin membership; upgrade or create membership in target org
   const { data: existingMembership } = await admin
