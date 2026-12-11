@@ -117,22 +117,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           ? "owner_admin"
           : "employee";
       const roleLabel = effectiveRole === "owner_admin" ? "Admin" : "Employee";
+      const displayName = effectiveRole === "owner_admin" ? "Admin" : fullName;
 
       setIsSuperAdmin(me.isSuperAdmin);
       setOrganizationId(me.organizationId);
       setMembershipId(memId);
       setUser({
         id: memId ?? me.userId,
-        name: fullName,
+        name: displayName,
         email: me.email,
         mobile: phone,
         role: effectiveRole,
         roleLabel,
-        title: designation,
+        title: effectiveRole === "owner_admin" ? "Administrator" : designation,
         department: me.organizationId ? "Organization Member" : "Platform",
         team: "Assigned Team",
         employeeCode: empCode,
-        avatarInitials: getInitials(fullName),
+        avatarInitials: effectiveRole === "owner_admin" ? "AD" : getInitials(displayName),
         location: "Workspace",
         joinedDate,
       });

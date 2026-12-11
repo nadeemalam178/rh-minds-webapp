@@ -111,6 +111,12 @@ export function AttendanceExperience() {
   const [confirmModal, setConfirmModal] = useState<
     null | "checkin" | "checkout" | "early_checkout"
   >(null);
+  const [checkInBusy, setCheckInBusy] = useState(false);
+  const [checkInError, setCheckInError] = useState<string | null>(null);
+  const [orgSearch, setOrgSearch] = useState("");
+  const [orgStatusFilter, setOrgStatusFilter] = useState<
+    "all" | AttendanceStatus
+  >("all");
 
   const [historyView, setHistoryView] = useState<"calendar" | "list">("list");
   const [monthIdx, setMonthIdx] = useState(0);
@@ -143,6 +149,19 @@ export function AttendanceExperience() {
     });
   }, [history, activeMonth.key, statusFilter]);
 
+  const filteredOrgHistory = useMemo(() => {
+    const q = orgSearch.trim().toLowerCase();
+    return orgHistory.filter((row) => {
+      const matchesQuery =
+        !q ||
+        row.employeeName.toLowerCase().includes(q) ||
+        row.employeeCode.toLowerCase().includes(q);
+      const matchesStatus =
+        orgStatusFilter === "all" || row.status === orgStatusFilter;
+      return matchesQuery && matchesStatus;
+    });
+  }, [orgHistory, orgSearch, orgStatusFilter]);
+
   const calendarDays = useMemo(() => {
     const cells: {
       dayNum: number | null;
@@ -166,10 +185,24 @@ export function AttendanceExperience() {
 
   const handleConfirmAction = async () => {
     const action = confirmModal;
-    setConfirmModal(null);
     if (action === "checkin") {
-      await checkIn(selectedMode);
-    } else if (action === "checkout") {
+      setCheckInBusy(true);
+      setCheckInError(null);
+      try {
+        const res = await checkIn(selectedMode);
+        if (!res.ok) {
+          setCheckInError(res.error ?? "Location is required to check in.");
+          return;
+        }
+        setConfirmModal(null);
+      } finally {
+        setCheckInBusy(false);
+      }
+      return;
+    }
+
+    setConfirmModal(null);
+    if (action === "checkout") {
       await checkOut(false);
     } else if (action === "early_checkout") {
       await checkOut(true);
@@ -221,19 +254,22 @@ export function AttendanceExperience() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setCorrectionOpen(true)}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[#3D3232] bg-[#292323] px-3.5 py-2 text-[13px] font-medium text-[#E9DED6] hover:border-[#81343A]"
-          >
-            <FileEdit className="h-4 w-4 text-[#9B4546]" />
-            Request Correction
-          </button>
-        </div>
+        {!isManagerOrAdmin && (
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setCorrectionOpen(true)}
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[#3D3232] bg-[#292323] px-3.5 py-2 text-[13px] font-medium text-[#E9DED6] hover:border-[#81343A]"
+            >
+              <FileEdit className="h-4 w-4 text-[#9B4546]" />
+              Request Correction
+            </button>
+          </div>
+        )}
       </div>
 
-      {/* Main Attendance Hero Grid */}
+      {/* Main Attendance Hero Grid (Employees Only) */}
+      {!isManagerOrAdmin && (
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         {/* Live Timer & Check-In/Out Hero Card */}
         <Card variant="oxblood" className="lg:col-span-2 p-5 sm:p-6">
@@ -440,22 +476,45 @@ export function AttendanceExperience() {
           </div>
 
           <div className="border-t border-[#3D3232] pt-3 text-[11px] leading-relaxed text-[#A88B78]">
-            Coordinates are client-reported location data. Attendance is
-            permitted from anywhere; the 150m radius is reserved for future
-            location-specific policies.
+            Coordinates are client-reported location data. Location permission is
+            required at check-in.
           </div>
         </Card>
       </div>
+      )}
 
       {isManagerOrAdmin && (
         <Card className="overflow-hidden">
           <CardHeader
             title="Organization Attendance Records"
-            subtitle="Daily check-ins & history across employees (Asia/Kolkata)"
+            subtitle="Daily check-ins & history across all employees (Asia/Kolkata)"
           />
-          {orgHistory.length === 0 ? (
+          <div className="flex flex-col sm:flex-row gap-2.5 border-b border-[var(--border)] px-5 py-3 bg-[var(--surface-inset)]/40">
+            <input
+              type="text"
+              value={orgSearch}
+              onChange={(e) => setOrgSearch(e.target.value)}
+              placeholder="Search employee name or code..."
+              className="flex-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-[13px] text-[var(--foreground)] placeholder:text-[var(--bronze)] focus:outline-none focus:border-[#9B4546]"
+            />
+            <select
+              value={orgStatusFilter}
+              onChange={(e) =>
+                setOrgStatusFilter(e.target.value as "all" | AttendanceStatus)
+              }
+              aria-label="Filter organization attendance by status"
+              className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-[13px] text-[var(--foreground)] focus:outline-none"
+            >
+              {STATUS_FILTERS.map((f) => (
+                <option key={f.key} value={f.key}>
+                  {f.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          {filteredOrgHistory.length === 0 ? (
             <div className="p-8 text-center text-sm text-[var(--bronze)]">
-              No organization attendance records yet.
+              No organization attendance records match the current filter.
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -471,7 +530,7 @@ export function AttendanceExperience() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--border)] text-[13px]">
-                  {orgHistory.map((row) => (
+                  {filteredOrgHistory.map((row) => (
                     <tr
                       key={row.id}
                       className="hover:bg-[var(--surface-inset)]/60"
@@ -508,7 +567,8 @@ export function AttendanceExperience() {
         </Card>
       )}
 
-      {/* Monthly Attendance History */}
+      {/* Monthly Attendance History (Employees Only) */}
+      {!isManagerOrAdmin && (
       <Card className="overflow-hidden">
         <CardHeader
           title="Monthly Attendance History"
@@ -710,6 +770,7 @@ export function AttendanceExperience() {
           </div>
         )}
       </Card>
+      )}
 
       {/* Auditable Attendance Correction Requests */}
       <Card variant="obsidian" className="overflow-hidden">
@@ -717,13 +778,15 @@ export function AttendanceExperience() {
           title="Attendance Correction Requests"
           subtitle="Auditable log — corrections never silently overwrite historical events"
           action={
-            <button
-              type="button"
-              onClick={() => setCorrectionOpen(true)}
-              className="text-[13px] font-medium text-[#9B4546] hover:text-[#E9DED6]"
-            >
-              + New request
-            </button>
+            !isManagerOrAdmin ? (
+              <button
+                type="button"
+                onClick={() => setCorrectionOpen(true)}
+                className="text-[13px] font-medium text-[#9B4546] hover:text-[#E9DED6]"
+              >
+                + New request
+              </button>
+            ) : undefined
           }
         />
         <div className="divide-y divide-[#3D3232]/70">
@@ -879,7 +942,7 @@ export function AttendanceExperience() {
                   </h3>
                   <p className="mt-1 text-[13px] text-[#A88B78] leading-relaxed">
                     {confirmModal === "checkin" &&
-                      "Your browser timestamp and location (if permitted) will be recorded. Check-ins strictly after 09:30 are marked Late."}
+                      "Your browser timestamp and GPS location are required to check in. Check-ins strictly after 09:30 are marked Late."}
                     {confirmModal === "checkout" &&
                       "You have completed the 9-hour (540m) daily requirement. Your shift will be marked completed."}
                     {confirmModal === "early_checkout" &&
@@ -890,25 +953,40 @@ export function AttendanceExperience() {
                 </div>
               </div>
 
+              {confirmModal === "checkin" && checkInError && (
+                <div className="mt-4 rounded-xl border border-amber-700/60 bg-amber-950/60 px-3.5 py-2.5 text-[12px] text-amber-200">
+                  {checkInError}
+                </div>
+              )}
+
               <div className="mt-6 flex items-center justify-end gap-2.5">
                 <button
                   type="button"
-                  onClick={() => setConfirmModal(null)}
-                  className="min-h-[40px] rounded-lg border border-[#3D3232] bg-[#191515] px-4 py-2 text-[13px] font-medium text-[#E9DED6] hover:bg-[#211C1C]"
+                  disabled={checkInBusy}
+                  onClick={() => {
+                    setCheckInError(null);
+                    setConfirmModal(null);
+                  }}
+                  className="min-h-[40px] rounded-lg border border-[#3D3232] bg-[#191515] px-4 py-2 text-[13px] font-medium text-[#E9DED6] hover:bg-[#211C1C] disabled:opacity-50"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
+                  disabled={checkInBusy}
                   onClick={handleConfirmAction}
                   className={cn(
-                    "min-h-[40px] rounded-lg px-4 py-2 text-[13px] font-semibold text-white",
+                    "min-h-[40px] rounded-lg px-4 py-2 text-[13px] font-semibold text-white disabled:opacity-60",
                     confirmModal === "early_checkout"
                       ? "bg-orange-700 hover:bg-orange-600"
                       : "bg-[#641E26] hover:bg-[#81343A]"
                   )}
                 >
-                  Confirm
+                  {checkInBusy
+                    ? "Fetching Location..."
+                    : confirmModal === "checkin" && checkInError
+                      ? "Retry Location & Check In"
+                      : "Confirm"}
                 </button>
               </div>
             </motion.div>

@@ -135,7 +135,7 @@ interface AttendanceContextValue {
   history: AttendanceRecord[];
   orgHistory: OrgAttendanceRow[];
   corrections: CorrectionRequest[];
-  checkIn: (mode: WorkMode) => Promise<void>;
+  checkIn: (mode: WorkMode) => Promise<{ ok: boolean; error?: string }>;
   checkOut: (allowEarlyIncomplete?: boolean) => Promise<void>;
   submitCorrection: (input: {
     dateKey: string;
@@ -161,6 +161,18 @@ const AttendanceContext = createContext<AttendanceContextValue | undefined>(
   undefined
 );
 
+function requestPosition(
+  options: PositionOptions
+): Promise<{ ok: true; pos: GeolocationPosition } | { ok: false; denied: boolean }> {
+  return new Promise((resolve) => {
+    navigator.geolocation.getCurrentPosition(
+      (pos) => resolve({ ok: true, pos }),
+      (err) => resolve({ ok: false, denied: err.code === err.PERMISSION_DENIED }),
+      options
+    );
+  });
+}
+
 async function captureBrowserGps(): Promise<{
   state: GpsCaptureState;
   coord: GpsCoordinate | null;
@@ -169,30 +181,39 @@ async function captureBrowserGps(): Promise<{
     return { state: "unavailable", coord: null };
   }
 
-  return new Promise((resolve) => {
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        resolve({
-          state: "captured",
-          coord: {
-            latitude: Number(pos.coords.latitude.toFixed(5)),
-            longitude: Number(pos.coords.longitude.toFixed(5)),
-            accuracy: Math.round(pos.coords.accuracy),
-            capturedAt: formatTimeDisplay(new Date()),
-            source: "browser",
-          },
-        });
-      },
-      (err) => {
-        if (err.code === err.PERMISSION_DENIED) {
-          resolve({ state: "permission_denied", coord: null });
-        } else {
-          resolve({ state: "unavailable", coord: null });
-        }
-      },
-      { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
-    );
+  // First try high-accuracy GPS (up to 15s for mobile lock)
+  let res = await requestPosition({
+    enableHighAccuracy: true,
+    timeout: 15000,
+    maximumAge: 0,
   });
+
+  // If high-accuracy times out or is unavailable indoors, fall back to network/Wi-Fi location
+  if (!res.ok && !res.denied) {
+    res = await requestPosition({
+      enableHighAccuracy: false,
+      timeout: 10000,
+      maximumAge: 0,
+    });
+  }
+
+  if (res.ok) {
+    return {
+      state: "captured",
+      coord: {
+        latitude: Number(res.pos.coords.latitude.toFixed(5)),
+        longitude: Number(res.pos.coords.longitude.toFixed(5)),
+        accuracy: Math.round(res.pos.coords.accuracy),
+        capturedAt: formatTimeDisplay(new Date()),
+        source: "browser",
+      },
+    };
+  }
+
+  return {
+    state: res.denied ? "permission_denied" : "unavailable",
+    coord: null,
+  };
 }
 
 export function AttendanceProvider({
@@ -216,7 +237,8 @@ export function AttendanceProvider({
   const [corrections, setCorrections] = useState<CorrectionRequest[]>([]);
 
   const loadFromSupabase = useCallback(async () => {
-    if (isDemo || !organizationId || !membershipId) return;
+    if (isDemo || !organizationId) return;
+    if (!membershipId && user?.role !== "owner_admin") return;
     try {
       const supabase = createSupabaseBrowserClient();
       if (!supabase) return;
@@ -234,14 +256,18 @@ export function AttendanceProvider({
               .limit(100)
           : Promise.resolve({ data: null });
 
+      const selfAttQuery = membershipId
+        ? supabase
+            .from("attendance_records")
+            .select("*")
+            .eq("organization_id", organizationId)
+            .eq("membership_id", membershipId)
+            .order("date_key", { ascending: false })
+            .limit(60)
+        : Promise.resolve({ data: null });
+
       const [attRes, corRes, orgRes] = await Promise.all([
-        supabase
-          .from("attendance_records")
-          .select("*")
-          .eq("organization_id", organizationId)
-          .eq("membership_id", membershipId)
-          .order("date_key", { ascending: false })
-          .limit(60),
+        selfAttQuery,
         supabase
           .from("attendance_corrections")
           .select(
@@ -451,7 +477,7 @@ export function AttendanceProvider({
       setSession(null);
       setLiveHistory([]);
       setCorrections([]);
-      if (organizationId && membershipId) {
+      if (organizationId && (membershipId || user?.role === "owner_admin")) {
         void loadFromSupabase();
       }
       return;
@@ -473,7 +499,7 @@ export function AttendanceProvider({
     } catch {
       // Ignore storage errors
     }
-  }, [isDemo, organizationId, membershipId, loadFromSupabase]);
+  }, [isDemo, organizationId, membershipId, user?.role, loadFromSupabase]);
 
   // Persist session in demo mode only
   useEffect(() => {
@@ -526,19 +552,35 @@ export function AttendanceProvider({
   const isCheckoutEligible = elapsedMinutes >= requiredShiftMinutes;
 
   const checkIn = useCallback(
-    async (mode: WorkMode) => {
+    async (mode: WorkMode): Promise<{ ok: boolean; error?: string }> => {
       // Prevent duplicate check-in
-      if (session && session.status === "active") return;
+      if (session && session.status === "active") {
+        return { ok: false, error: "You are already checked in for today." };
+      }
 
       setGpsState("capturing");
-      const now = new Date();
 
       const gpsResult = settings.captureGpsOnEvents
         ? await captureBrowserGps()
         : { state: "unavailable" as GpsCaptureState, coord: null };
       setGpsState(gpsResult.state);
 
-      const dateKey = getDateKey(new Date());
+      // Require GPS location before allowing check-in when GPS capture is enabled
+      if (
+        settings.captureGpsOnEvents &&
+        (gpsResult.state !== "captured" || !gpsResult.coord)
+      ) {
+        return {
+          ok: false,
+          error:
+            gpsResult.state === "permission_denied"
+              ? "Location permission denied. Please enable location access in your browser settings to check in."
+              : "Could not fetch your location. Please turn on device GPS and try again.",
+        };
+      }
+
+      const now = new Date();
+      const dateKey = getDateKey(now);
       const isLate = isCheckInAfter0930(now, settings.lateThresholdTime);
 
       const newSession: ActiveAttendanceSession = {
@@ -560,25 +602,42 @@ export function AttendanceProvider({
 
       if (!isDemo && organizationId && membershipId) {
         const supabase = createSupabaseBrowserClient();
-        if (!supabase) return;
-        await supabase.from("attendance_records").upsert(
-          {
-            organization_id: organizationId,
-            membership_id: membershipId,
-            date_key: dateKey,
-            check_in_at: now.toISOString(),
-            work_mode: mode,
-            status: isLate ? "late" : "active",
-            is_late: isLate,
-            elapsed_minutes: 0,
-            check_in_gps: gpsResult.coord,
-          },
-          { onConflict: "membership_id,date_key" }
-        );
+        if (!supabase) {
+          return { ok: false, error: "Supabase client unavailable." };
+        }
+        const { error: upsertErr } = await supabase
+          .from("attendance_records")
+          .upsert(
+            {
+              organization_id: organizationId,
+              membership_id: membershipId,
+              date_key: dateKey,
+              check_in_at: now.toISOString(),
+              work_mode: mode,
+              status: isLate ? "late" : "active",
+              is_late: isLate,
+              elapsed_minutes: 0,
+              check_in_gps: gpsResult.coord,
+            },
+            { onConflict: "membership_id,date_key" }
+          );
+        if (upsertErr) {
+          return { ok: false, error: upsertErr.message };
+        }
         await loadFromSupabase();
       }
+
+      return { ok: true };
     },
-    [session, isDemo, organizationId, membershipId, loadFromSupabase]
+    [
+      session,
+      isDemo,
+      organizationId,
+      membershipId,
+      settings.captureGpsOnEvents,
+      settings.lateThresholdTime,
+      loadFromSupabase,
+    ]
   );
 
   const checkOut = useCallback(

@@ -47,6 +47,7 @@ export function EmployeeDashboard() {
   const { applications, getBalancesForEmployee } = useLeave();
   const [workMode, setWorkMode] = useState<WorkMode>("Office");
   const [busy, setBusy] = useState(false);
+  const [checkInError, setCheckInError] = useState<string | null>(null);
 
   const empBalances = getBalancesForEmployee(user?.id ?? "");
   const clAvail =
@@ -76,8 +77,12 @@ export function EmployeeDashboard() {
 
   const handleCheckIn = async () => {
     setBusy(true);
+    setCheckInError(null);
     try {
-      await checkIn(workMode);
+      const res = await checkIn(workMode);
+      if (!res.ok) {
+        setCheckInError(res.error ?? "Location is required to check in.");
+      }
     } finally {
       setBusy(false);
     }
@@ -194,7 +199,7 @@ export function EmployeeDashboard() {
                   className="h-11 inline-flex items-center gap-2 rounded-full bg-white px-5 text-xs font-bold text-[#141918] shadow-sm transition-transform active:scale-95 hover:bg-neutral-100 disabled:opacity-60"
                 >
                   <LogIn className="h-4 w-4 text-[#C81E24]" />
-                  {busy ? "Checking In..." : "Check In"}
+                  {busy ? "Fetching Location..." : "Check In"}
                 </button>
               </>
             )}
@@ -212,6 +217,12 @@ export function EmployeeDashboard() {
             )}
           </div>
         </div>
+
+        {checkInError && (
+          <div className="mt-3 rounded-xl border border-white/25 bg-black/35 px-3.5 py-2.5 text-xs font-medium text-white">
+            {checkInError}
+          </div>
+        )}
       </div>
 
       {/* 4 Finora-Style Quick Action Tiles */}
